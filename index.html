@@ -99,6 +99,22 @@ body{font-family:Manrope,system-ui,sans-serif;color:var(--tx);background:var(--p
 .tab svg{width:24px;height:24px}
 .ov{position:absolute;inset:0;background:rgba(5,3,7,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;z-index:5}
 .story{width:250px;aspect-ratio:9/16;border-radius:26px;background:var(--pk);color:#1B0B16;padding:18px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.face{background:#111 url(img/tete1.jpg) 50% 24%/170% no-repeat}.face.l1{background-image:url(img/tete2.jpg)}.face.l2{background-image:url(img/tete3.jpg)}.face.l3{background-image:url(img/tete4.jpg)}
+@keyframes sh1{0%,100%{transform:translate(0)}25%{transform:translate(-2px,1px)}75%{transform:translate(2px,-1px)}}
+@keyframes sh2{0%,100%{transform:translate(0) rotate(0)}25%{transform:translate(-5px,2px) rotate(-1.5deg)}75%{transform:translate(5px,-2px) rotate(1.5deg)}}
+@keyframes sh3{0%,100%{transform:translate(0) rotate(0) scale(1.04)}20%{transform:translate(-9px,4px) rotate(-3deg) scale(1.06)}60%{transform:translate(9px,-4px) rotate(3deg) scale(1.03)}}
+.s1{animation:sh1 .35s infinite}.s2{animation:sh2 .22s infinite}.s3{animation:sh3 .14s infinite}
+@keyframes stamp{0%{transform:scale(3) rotate(-14deg);opacity:0}70%{transform:scale(.9) rotate(-8deg);opacity:1}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+@keyframes fall{to{transform:translateY(var(--y)) rotate(var(--r))}}
+.verd{position:relative;height:392px;margin:0 -20px;overflow:hidden}
+.vph{position:absolute;left:50%;top:8px;width:214px;height:214px;margin-left:-107px;border-radius:50%;border:5px solid #fff;box-shadow:0 0 0 6px var(--pk);z-index:2}
+.vst{position:absolute;left:50%;top:162px;width:224px;margin-left:-112px;text-align:center;font-family:Anton,sans-serif;font-size:46px;color:var(--rd);border:6px solid var(--rd);border-radius:16px;background:rgba(255,255,255,.94);z-index:4;opacity:0}
+.vst.on{animation:stamp .35s forwards}.vst.fix{opacity:1;transform:rotate(-8deg)}
+.vpct{position:absolute;left:0;right:0;top:248px;text-align:center;font-size:72px;z-index:3}
+.vcnt{position:absolute;left:0;right:0;top:326px;text-align:center;font-weight:800;font-size:15px;color:var(--mu);z-index:3}
+.vflag{position:absolute;top:-40px;width:26px;height:30px;z-index:1}
+.vpile{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(transparent,rgba(255,59,92,.32))}
+@media (prefers-reduced-motion:reduce){.s1,.s2,.s3{animation:none}}
 .toast{position:absolute;left:18px;right:18px;bottom:92px;background:var(--tx);color:#140E16;border-radius:16px;padding:14px 16px;font-weight:700;font-size:14px;display:flex;gap:10px;align-items:center;z-index:6}
 </style>
 </head>
@@ -216,8 +232,7 @@ accueil:()=>`
  </div>`,
 resultat:()=>`
  <div class="hd"><button class="ib" aria-label="Retour" onclick="go('accueil')">${I.back}</button><span style="font-weight:700">Verdict</span><span style="width:44px"></span></div>
- <div style="position:relative">${charo(150)}<span class="stk" style="position:absolute;right:18px;top:18px;color:var(--rd);border-color:var(--rd)">légendaire</span></div>
- ${gauge(S.p,'CHARO À 92 % : FUIS MA SŒUR')}
+ <div class="verd" id="verd"><div class="vph face"></div><div class="vst">RECALÉ</div><div class="vpct big">0 %</div><div class="vcnt">0 red flag</div><div class="vpile"></div></div>
  <div class="card">${dm(['Wsh la belle','J’ai un T3 avec jacuzzi à Blagnac','Tu montes ce soir ou quoi'])}</div>
  <div class="flags"><span class="stk">T3 au 2ᵉ message</span><span class="stk">jacuzzi en argument</span><span class="stk">zéro bonjour</span><span class="stk">direct chez lui</span></div>
  <div class="rep"><span class="stk tag">la réplique de Fatima</span>
@@ -255,7 +270,7 @@ function overlay(){
   <div style="font-family:Anton;font-size:18px;letter-spacing:.5px">CHAROMÈTRE</div>
   <div style="font-family:Anton;font-size:72px;line-height:1;margin-top:10px">92 %</div>
   <span class="stk" style="color:var(--rd);border-color:var(--rd);font-size:13px;margin:6px 0 10px">charo légendaire</span>
-  ${charo(130)}
+  <div class="face l3" style="width:130px;height:130px;border-radius:50%;border:4px solid #fff;flex:none"></div>
   <div style="background:#fff;border-radius:14px;padding:10px;font-size:12px;font-weight:700;line-height:1.35;margin-top:auto">«\u00a0${REPS[S.rep]}\u00a0»</div>
   <div style="font-size:11px;font-weight:800;margin-top:8px">@fatimatlse</div></div>
   <div class="row" style="width:250px"><button class="btn pk" style="margin:0" onclick="S.ov='';toast('Carte prête pour ta story Insta')">Partager</button><button class="btn dk" style="width:56px;margin:0" aria-label="Fermer" onclick="S.ov='';render()">${I.x}</button></div></div>`;
@@ -264,16 +279,35 @@ function render(){
  $('scr').innerHTML=V[S.screen]();
  $('tabs').innerHTML=TABS.map(t=>`<button class="tab ${S.screen===t[0]||(t[0]==='accueil'&&S.screen==='resultat')?'on':''}" onclick="go('${t[0]}')">${I[t[2]]}${t[1]}</button>`).join('');
  document.querySelectorAll('.ov,.toast').forEach(e=>e.remove());
+ if(S.screen==='resultat')drawVerdict(S.vp||0,false);
  const o=overlay(); if(o)$('phone').insertAdjacentHTML('beforeend',o);
  if(S.toast)$('phone').insertAdjacentHTML('beforeend',`<div class="toast">${I.check}${S.toast}</div>`);
 }
 function setNeedle(p){S.p=p;document.querySelectorAll('.needle').forEach(n=>n.style.transform=`rotate(${p*1.8}deg)`)}
 function toast(t){S.toast=t;render();clearTimeout(window._t);window._t=setTimeout(()=>{S.toast='';render()},2400)}
-function analyse(){S.ov='analyse';S.p=0;render();setTimeout(()=>setNeedle(55),80);setTimeout(()=>setNeedle(35),900);setTimeout(()=>setNeedle(80),1500);setTimeout(()=>{S.ov='';S.screen='resultat';S.p=0;render();$('scr').scrollTop=0;setTimeout(()=>setNeedle(92),80)},2300)}
+function analyse(){S.ov='analyse';S.p=0;render();setTimeout(()=>setNeedle(55),80);setTimeout(()=>setNeedle(35),900);setTimeout(()=>setNeedle(80),1500);setTimeout(()=>{S.ov='';S.screen='resultat';S.vp=0;render();$('scr').scrollTop=0;playVerdict(92)},2300)}
 function publier(){if(!S.published){S.posts.unshift({who:'Toi · à l’instant',msg:['Wsh la belle','J’ai un T3 avec jacuzzi à Blagnac','Tu montes ce soir ou quoi'],v:[0,0,1],mine:2});S.published=true}go('commu');toast('Publié anonymement dans la commu')}
 function vote(i,k){const p=S.posts[i];if(p.mine===k){p.v[k]--;p.mine=-1}else{if(p.mine>=0)p.v[p.mine]--;p.v[k]++;p.mine=k}render()}
 function like(a){const x=S.replies.find(r=>r.a===a);x.on=!x.on;x.l+=x.on?1:-1;render()}
 function envoyer(){const v=$('draft').value.trim();if(!v)return;S.replies.push({a:'Toi',t:v,l:0,on:false});render();toast('Réplique envoyée, la commu vote')}
+const lvl=p=>p<30?0:p<60?1:p<85?2:3;
+[1,2,3,4].forEach(n=>{const i=new Image();i.src=`img/tete${n}.jpg`});
+function drawVerdict(p,anim){const r=$('verd');if(!r)return;const l=lvl(p);
+ r.querySelector('.vph').className='vph face'+(l?` l${l} s${l}`:'');
+ r.querySelector('.vpct').textContent=Math.round(p)+'\u00a0%';
+ const n=Math.round(p/4);r.querySelector('.vcnt').textContent=n+(n>1?' red flags · '+(l===3?'charo légendaire':l===2?'charo confirmé':'lourd'):' red flag');
+ r.querySelector('.vpile').style.height=(p*.55)+'px';
+ const st=r.querySelector('.vst');if(p>=85){if(anim)st.classList.add('on');else st.classList.add('fix')}else st.classList.remove('on','fix');
+ const fl=r.querySelectorAll('.vflag');
+ for(let i=fl.length;i<n;i++){const f=document.createElementNS('http://www.w3.org/2000/svg','svg');f.setAttribute('viewBox','0 0 30 34');f.setAttribute('class','vflag');
+  f.innerHTML='<rect x="3" y="2" width="4" height="32" rx="2" fill="#fff"/><path d="M7 3h20l-5 7 5 7H7z" fill="#FF3B5C"/>';
+  f.style.left=(6+Math.random()*352)+'px';f.style.setProperty('--y',(378+Math.random()*36)+'px');f.style.setProperty('--r',(Math.random()*80-40)+'deg');
+  if(anim)f.style.animation=`fall ${.7+Math.random()*.5}s cubic-bezier(.4,0,1,1) forwards`;else f.style.transform='translateY(var(--y)) rotate(var(--r))';
+  r.appendChild(f)}
+ for(let i=fl.length-1;i>=n;i--)fl[i].remove()}
+function playVerdict(t){const t0=performance.now(),d=2600;
+ const step=now=>{if(S.screen!=='resultat'||!$('verd'))return;const k=Math.min(1,(now-t0)/d),e=k<.45?k*.6:.27+(k-.45)/.55*.73;S.vp=t*Math.min(1,e);drawVerdict(S.vp,true);if(k<1)requestAnimationFrame(step)};
+ requestAnimationFrame(step)}
 render();
 </script>
 </body>
