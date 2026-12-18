@@ -108,7 +108,7 @@ body{font-family:Manrope,system-ui,sans-serif;color:var(--tx);background:var(--p
 .rank .nm{flex:1;font-weight:700;font-size:15px}
 .rank .nm small{display:block;font-weight:500;font-size:12px;color:var(--mu);margin-top:2px}
 .rank .pt{font-weight:800;font-size:14px;color:var(--mu)}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);padding:8px 4px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--c2)}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg);padding:8px 4px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--c2)}
 .tab{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;font:600 11px Manrope,sans-serif;color:#9A8C99;cursor:pointer;min-height:50px;justify-content:center}
 .tab.on{color:var(--pk)}
 .tab svg{width:24px;height:24px}
@@ -134,6 +134,7 @@ body{font-family:Manrope,system-ui,sans-serif;color:var(--tx);background:var(--p
 .quota b{color:var(--pk)}
 .abo{position:absolute;inset:0;background:var(--bg);z-index:5;display:flex;flex-direction:column;padding:26px 22px 24px;overflow-y:auto}
 .abo .x{position:absolute;right:18px;top:18px}
+.abo>*{flex-shrink:0}
 .abo h2{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:40px;line-height:.98;margin:4px 0 6px;text-align:center}
 .abo .price{display:flex;align-items:baseline;justify-content:center;gap:6px;margin:10px 0 4px}
 .abo .price b{font-family:Anton,sans-serif;font-weight:400;font-size:66px;color:var(--pk);line-height:1}
@@ -166,6 +167,27 @@ body{font-family:Manrope,system-ui,sans-serif;color:var(--tx);background:var(--p
 .upsell{display:flex;align-items:center;gap:12px;background:var(--c1);border:2px solid var(--li);border-radius:18px;padding:12px 14px;margin-top:14px}
 .upsell .t{flex:1;font-size:14px;font-weight:700;line-height:1.3}.upsell .t small{display:block;color:var(--mu);font-weight:600;font-size:12px;margin-top:2px}
 .boost{display:inline-block;font-size:11px;font-weight:800;background:var(--pk);color:#140E16;border-radius:8px;padding:2px 8px;margin-left:6px}
+.dta{display:block;width:100%;min-height:128px;border:0;border-radius:18px;background:var(--c1);color:var(--tx);font:600 15px/1.45 Manrope,sans-serif;padding:14px 16px;resize:none;margin-top:14px;caret-color:var(--pk)}
+.dta:focus{outline:2px solid var(--pk)}
+.dta::placeholder{color:#8E8090}
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.ex small{width:100%;font-size:13px;font-weight:700;color:var(--mu)}
+.ex button{border:0;border-radius:12px;min-height:40px;padding:0 12px;background:var(--c2);color:var(--tx);font:700 13px Manrope,sans-serif;cursor:pointer}
+.ex button.on{background:var(--tx);color:#140E16}
+.dsec{background:var(--c1);border-radius:20px;padding:14px 16px;margin-top:12px}
+.dsec h3{font-family:Anton,sans-serif;font-weight:400;font-size:18px;letter-spacing:.3px;text-transform:uppercase;margin:0 0 8px}
+.dsec p{margin:0;font-size:15px;line-height:1.45;font-weight:600}
+.dsec ul{margin:0;padding:0 0 0 18px}.dsec li{font-size:15px;line-height:1.45;font-weight:600;margin-bottom:6px}.dsec li:last-child{margin-bottom:0}
+.dsec.al{box-shadow:inset 0 0 0 2px var(--rd)}.dsec.al h3{color:var(--rd)}
+.dsec.ok h3{color:var(--bl)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:var(--li);color:#140E16;border-radius:10px;padding:5px 10px;font-weight:800;font-size:13px}
+.sos{background:var(--rd);color:#fff;border-radius:20px;padding:14px 16px;margin-top:12px;font-weight:700;font-size:15px;line-height:1.45}
+.sos b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:21px;letter-spacing:.3px;text-transform:uppercase;margin-bottom:4px}
+.sos a{color:#fff;font-weight:800}
+.tip{display:flex;gap:10px;align-items:center;background:var(--c1);border-radius:20px;padding:8px 14px 8px 4px;margin-top:16px}
+.tip svg{flex:none}
+.tip p{margin:0;font-size:14px;font-weight:700;line-height:1.4}
+.fine2{font-size:12px;color:var(--mu);text-align:center;line-height:1.45;margin:16px 6px 0}
 .toast{position:absolute;left:18px;right:18px;bottom:92px;background:var(--tx);color:#140E16;border-radius:16px;padding:14px 16px;font-weight:700;font-size:14px;display:flex;gap:10px;align-items:center;z-index:6}
 </style>
 </head>
@@ -245,10 +267,43 @@ const I={
  t1:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></svg>',
  t2:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12v9H8l-4 3z"/><path d="M20 9v10l-3-2h-6"/></svg>',
  t3:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
- t4:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 21h8"/></svg>'
+ t4:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 21h8"/></svg>',
+ t5:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h12v8H7l-4 3z"/><circle cx="16.5" cy="15.5" r="3.5"/><path d="M19 18l2.5 2.5"/></svg>',
+ dec:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#140E16" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h12v8H7l-4 3z"/><circle cx="16.5" cy="15.5" r="3.5"/><path d="M19 18l2.5 2.5"/></svg>'
 };
+/* ---------- Décode son message (exemples de démo : dans l'appli, c'est l'IA qui répond) ---------- */
+const TONES=['Calme','Douce','Ferme'];
+const DX=[
+ {nm:'Il se justifie',msg:'J’étais avec les gars, j’ai pas vu ton appel. Franchement t’es trop parano, tu me fliques H24, c’est pour ça que je te dis rien.',
+  ton:['Sur la défensive','Agacé'],
+  flou:['Il ne dit pas où il était, ni pourquoi il n’a pas rappelé.','Il passe vite de son absence à tes «\u00a0reproches\u00a0».'],
+  alert:['Il retourne la faute : d’un coup, le problème, c’est toi («\u00a0t’es trop parano\u00a0»).','Il justifie le fait de te cacher des choses («\u00a0c’est pour ça que je te dis rien\u00a0»).'],
+  dit:'Ça ne prouve pas qu’il te ment. Ça montre qu’il évite ta question et qu’il te reproche de l’avoir posée.',
+  rep:[['Je te demandais juste où t’étais parce que je m’inquiétais. Je te flique pas. Tu peux me répondre simplement\u00a0?','Ok. Je voulais juste savoir où t’étais, rien de plus. C’est quoi le souci à me le dire\u00a0?'],
+   ['J’ai pas envie qu’on se prenne la tête. Quand t’es injoignable toute la soirée, je m’inquiète, c’est tout. On en parle ce soir\u00a0?','Je sais que t’aimes pas qu’on te pose des questions. Mais moi j’ai besoin d’être rassurée de temps en temps. Tu comprends\u00a0?'],
+   ['Poser une question, c’est pas être parano. Si tu me réponds en me traitant de folle, c’est toi qui fuis la discussion.','Je te demande où t’étais, tu me réponds que je suis parano. Ça marche pas comme ça. Je veux une vraie réponse.']]},
+ {nm:'Il reste vague',msg:'Ce week-end je peux pas, j’ai un truc. On se voit la semaine pro, promis 😘',
+  ton:['Affectueux','Évasif'],
+  flou:['«\u00a0Un truc\u00a0» : il ne dit pas quoi.','«\u00a0La semaine pro\u00a0» : aucun jour précis.'],
+  alert:[],
+  dit:'Rien d’inquiétant en soi. Si c’est la troisième fois qu’il repousse, ça vaut le coup de lui demander un jour précis.',
+  rep:[['Ok, pas de souci. Tu fais quoi de beau\u00a0? Et on cale un jour : mardi ou jeudi\u00a0?','Ça marche. Dis-moi juste quel soir, que je m’organise.'],
+   ['Dommage, tu vas me manquer 😘 Dis-moi quel soir t’es libre la semaine pro, je te le garde.','Ok mon cœur, profite. On se fait un vrai date la semaine pro, tu choisis le jour\u00a0?'],
+   ['Ça fait plusieurs fois que c’est «\u00a0la semaine pro\u00a0». J’ai besoin qu’on fixe un vrai jour, sinon j’arrête de demander.','Je veux bien attendre, mais pas dans le vague. Donne-moi un jour, ou dis-moi franchement si t’as pas le temps pour nous.']]},
+ {nm:'Il te contrôle',grave:true,msg:'Si tu sors avec tes copines samedi, c’est fini entre nous. Et donne-moi le code de ton téléphone, t’as rien à cacher normalement.',
+  ton:['Menaçant','Contrôlant'],
+  flou:['Il ne dit pas ce qui l’inquiète vraiment.'],
+  alert:['Il décide de qui tu as le droit de voir.','Il menace de rompre pour te faire céder.','Il exige ton code : ton téléphone t’appartient.'],
+  dit:'Ce n’est pas de la jalousie «\u00a0normale\u00a0». Ce sont des signes de contrôle, et tu n’as pas à les accepter.',
+  rep:[['Je vais voir mes copines samedi, comme prévu. Mon téléphone, c’est à moi. On peut parler de ce qui t’inquiète, mais pas comme ça.','Je comprends que tu sois inquiet, mais je ne vais pas arrêter de voir mes amies ni te donner mon code.'],
+   ['Je tiens à toi, mais je ne vais pas choisir entre toi et mes copines. Et mon téléphone reste à moi.','Si quelque chose t’inquiète, dis-le-moi. Mais les menaces, ça ne me rassure pas, ça m’éloigne.'],
+   ['Tu ne décides pas de qui je vois. Et je ne te donnerai pas mon code. Si c’est «\u00a0fini\u00a0» pour ça, c’est ton choix.','Les menaces, c’est non. Je sors samedi, et mon téléphone reste privé.']]}
+];
+const PACKS=[[5,'1,99 €'],[15,'4,99 €']];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function pick(t){t=t.toLowerCase();if(/code|fini|interdit|t[ée]l[ée]phone|menace/.test(t))return 2;if(/parano|flique|folle|cache/.test(t))return 0;return 1}
 const LV=['Léger','Confirmé','Légendaire'];
-const S={used:0,premium:false,plan:'m',bought:{},playing:false,screen:'accueil',rep:0,toast:'',ov:'',p:0,filter:'t',rappel:false,
+const S={used:0,premium:false,dFree:0,dWeek:7,credits:0,dtxt:'',dx:0,tone:0,alt:0,aboFrom:'',plan:'m',bought:{},playing:false,screen:'accueil',rep:0,toast:'',ov:'',p:0,filter:'t',rappel:false,
  posts:[
   {who:'Anonyme · Toulouse · il y a 2 h',msg:['Salut princesse','Moi c’est le genre de mec qui a une Golf 8 et un cœur en or','Tu m’appelles\u00a0?'],v:[312,1204,876],mine:-1},
   {who:'Anonyme · Marseille · il y a 5 h',msg:['J’ai vu ta story au resto','La prochaine fois c’est moi qui invite… chez moi, je fais très bien les pâtes'],v:[540,980,402],mine:-1},
@@ -267,7 +322,7 @@ const REPS=[
 ];
 const $=s=>document.getElementById(s);
 const fr=n=>n.toLocaleString('fr-FR');
-function go(s){S.screen=s;S.ov='';render();$('scr').scrollTop=0}
+function go(s){S.screen=s;S.ov='';S.aboFrom='';render();$('scr').scrollTop=0}
 function dm(msg){return `<div class="dmh"><div class="av"></div><div><span class="blur">mehdi.31_off</span><br><span class="lock">${I.lock} Nom masqué</span></div></div>`+msg.map(m=>`<div class="bub">${m}</div>`).join('')}
 
 const V={
@@ -287,7 +342,31 @@ accueil:()=>`
    <button onclick="go('top')"><i style="background:#fff">${I.cup}</i><b>TOP</b></button>
   </div>
   <button class="defi" onclick="go('clash')"><div style="flex:1"><small>Défi du jour · +50 points</small><span>Clache-le mieux que Fatima…</span></div><span class="stk" style="font-size:15px">jacuzzi</span></button>
- </div>`,
+ </div>
+ <button class="defi" style="background:var(--c1)" onclick="go('decode')"><i style="flex:none;width:44px;height:44px;border-radius:14px;background:var(--li);display:grid;place-items:center">${I.dec}</i><div style="flex:1"><small>Nouveau · Décode</small><span>Ton mec t’a dit un truc bizarre&nbsp;? Je t’aide à répondre.</span></div></button>`,
+decode:()=>`
+ <h1 class="big" style="font-size:44px">Ton mec t’a<br>dit quoi&nbsp;?</h1>
+ <p class="sub">Colle son message. Je t’aide à y voir clair, et à savoir quoi lui répondre.</p>
+ ${dquota()}
+ <div class="ex"><small>Pour essayer :</small>${DX.map((d,i)=>`<button class="${S.dtxt===d.msg?'on':''}" onclick="S.dtxt=DX[${i}].msg;render()">${d.nm}</button>`).join('')}</div>
+ <textarea class="dta" id="dtxt" aria-label="Son message" placeholder="Colle ici ce qu’il t’a écrit…" oninput="S.dtxt=this.value">${esc(S.dtxt)}</textarea>
+ <div class="row"><button class="btn dk" style="width:46%" onclick="S.dtxt=DX[0].msg;toast('Capture lue (démo) : son message est collé')">${I.cam.replace('#140E16','currentColor')} Capture</button><button class="btn pk" onclick="decoder()">Décoder</button></div>
+ <p class="fine2">Rien n’est publié. Son message reste entre toi et moi, et il est effacé après l’analyse.</p>`,
+decode_res:()=>{const d=DX[S.dx];return `
+ <div class="hd"><button class="ib" aria-label="Retour" onclick="go('decode')">${I.back}</button><span style="font-weight:700">Décodage</span><span style="width:44px"></span></div>
+ <div class="card" style="margin-top:0"><div class="who">Son message</div><div class="bub" style="max-width:100%">${esc(S.dtxt)}</div></div>
+ ${d.grave?`<div class="sos"><b>Tu n’es pas seule</b>Si tu te sens surveillée, menacée ou en danger : <a href="tel:3919">3919</a>, gratuit et anonyme, 24 h/24. En cas d’urgence : <a href="tel:17">17</a>.</div>`:''}
+ <div class="dsec"><h3>Son ton</h3><div class="chips">${d.ton.map(t=>`<span class="chip">${t}</span>`).join('')}</div></div>
+ <div class="dsec"><h3>Ce qui reste flou</h3><ul>${d.flou.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="dsec ${d.alert.length?'al':'ok'}"><h3>Signaux d’alerte</h3>${d.alert.length?`<ul>${d.alert.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p>Aucun. Rien de toxique dans ce message.</p>'}</div>
+ <div class="dsec"><h3>Ce que ça veut dire</h3><p>${d.dit}</p></div>
+ <h2 class="big" style="font-size:30px;margin:26px 0 0">Ta réponse</h2>
+ <div class="seg">${TONES.map((t,i)=>`<button class="${S.tone===i?'on':''}" onclick="S.tone=${i};S.alt=0;render()">${t}</button>`).join('')}</div>
+ <div class="rep" style="margin-top:26px"><span class="stk tag">réponse ${TONES[S.tone].toLowerCase()}</span>
+  <q>${d.rep[S.tone][S.alt]}</q>
+  <div class="row"><button class="btn pk" style="margin-top:0" onclick="copier()">Copier</button><button class="btn dk" style="margin-top:0" onclick="S.alt=1-S.alt;render()">${I.redo} Reformuler</button></div></div>
+ <div class="tip">${meuf(60,'side')}<p>Pas obligée de répondre tout de suite. Si son message t’a énervée, attends une heure : ta réponse sera plus forte.</p></div>
+ <p class="fine2">Le Charomètre ne lit pas dans les pensées : il ne peut pas savoir si quelqu’un ment. Il t’aide à y voir clair et à poser les bonnes questions.</p>`},
 resultat:()=>`
  <div class="hd"><button class="ib" aria-label="Retour" onclick="go('accueil')">${I.back}</button><span style="font-weight:700">Verdict</span><span style="width:44px"></span></div>
  <div class="verd" id="verd"><div class="vph face"></div><div class="vst">RECALÉ</div><div class="vpct big">0 %</div><div class="vcnt">0 red flag</div><div class="vpile"></div></div>
@@ -324,13 +403,25 @@ top:()=>`
  <h2 class="big" style="font-size:28px;margin:24px 0 4px">Top clasheuses</h2>
  ${[['Inès','Reine du clash',3420,'var(--pk)'],['Lina','Plume acérée',2980,'var(--li)'],['Sarah K.','Zéro pitié',2410,'var(--bl)'],['Nour','Répartie express',1870,'var(--tx)'],['Yasmine','Montante',1520,'var(--mu)']].map((x,i)=>`<div class="rank"><span class="r" style="color:${x[3]}">${i+1}</span><span class="nm">${x[0]}<small>${x[1]}</small></span><span class="pt">${fr(x[2])} pts</span></div>`).join('')}`
 };
-const TABS=[['accueil','Charomètre','t1'],['commu','Commu','t2'],['clash','Clash','t3'],['top','Top','t4']];
+const TABS=[['accueil','Charomètre','t1'],['commu','Commu','t2'],['clash','Clash','t3'],['top','Top','t4'],['decode','Décode','t5']];
+const PARENT={resultat:'accueil',decode_res:'decode'};
+function dquota(){
+ if(S.premium)return `<span class="quota"><b>${10-S.dWeek}/10</b> décodages cette semaine${S.credits?` · <b>${S.credits}</b> en plus`:''}</span>`;
+ return S.dFree?`<span class="quota" style="cursor:pointer" onclick="S.aboFrom='decode';S.ov='abo';render()">Décodage offert utilisé · <b>Abonnement</b></span>`:'<span class="quota"><b>1 décodage</b> offert</span>'}
+function packs(){return `<h3>Packs de décodage</h3>`+PACKS.map(([n,p])=>`<div class="item"><i style="background:var(--bl)">${I.dec}</i><div class="t">${n} décodages en plus<small>${S.premium?'N’expirent pas':'Réservé aux abonnées'}</small></div><button onclick="pack(${n})">${p}</button></div>`).join('')}
+function pack(n){if(!S.premium){toast('Les packs sont réservés aux abonnées');return}S.credits+=n;S.ov='';toast(`+${n} décodages (démo, aucun paiement)`)}
+function decoder(){const t=(S.dtxt||'').trim();if(!t){toast('Colle d’abord son message');return}
+ if(!S.premium){if(S.dFree>=1){S.aboFrom='decode';S.ov='abo';render();return}S.dFree=1}
+ else if(S.dWeek<10)S.dWeek++;else if(S.credits>0)S.credits--;else{S.ov='credits';render();return}
+ S.dx=pick(t);S.tone=0;S.alt=0;S.ov='dload';render();
+ setTimeout(()=>{S.ov='';S.screen='decode_res';render();$('scr').scrollTop=0},1600)}
+function copier(){const t=DX[S.dx].rep[S.tone][S.alt];if(navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});toast('Copié : colle-le dans ta conversation')}
 function overlay(){
  if(S.ov==='abo')return `<div class="abo">
   <button class="ib x" aria-label="Fermer" onclick="S.ov='';render()">${I.x}</button>
   ${meuf(104,'glasses')}
-  <h2>${S.used>=2&&!S.premium?'Tes 2 analyses<br>sont passées.':'Passe en<br>illimité.'}</h2>
-  <p class="sub" style="text-align:center;margin:0">Analyses illimitées, répliques niveau légende, cartes story sans limite.</p>
+  <h2>${S.premium?'Passe en<br>illimité.':S.aboFrom==='decode'?'Ton décodage<br>offert est passé.':S.used>=2?'Tes 2 analyses<br>sont passées.':'Passe en<br>illimité.'}</h2>
+  <p class="sub" style="text-align:center;margin:0">Charomètre illimité, 10 décodages par semaine, répliques niveau légende, cartes story sans limite.</p>
   <div class="plan">
    <button class="${S.plan==='m'?'on':''}" onclick="S.plan='m';render()"><b>5&nbsp;€</b>par mois</button>
    <button class="${S.plan==='a'?'on':''}" onclick="S.plan='a';render()"><span class="stk eco">−35&nbsp;%</span><b>39&nbsp;€</b>par an</button>
@@ -339,10 +430,22 @@ function overlay(){
   <div class="fine">Sans engagement, résiliable à tout moment.</div>
   <div class="shop"><h3>À l’unité</h3>
    ${SHOP.map(x=>`<div class="item"><i style="background:${x.c}">${I[x.i]}</i><div class="t">${x.n}<small>${x.d}</small></div><button class="${S.bought[x.k]?'got':''}" onclick="buy('${x.k}')">${S.bought[x.k]?'Acheté':x.p}</button></div>`).join('')}
+   ${packs()}
+   <div class="fine" style="margin-top:0">Pour les abonnées qui dépassent leurs 10 décodages de la semaine.</div>
   </div>
   <button class="lk" style="align-self:center;margin-top:6px" onclick="S.ov='';render()">Plus tard</button>
   <div class="fine">La commu, les votes et le clash restent gratuits.</div>
  </div>`;
+ if(S.ov==='credits')return `<div class="abo">
+  <button class="ib x" aria-label="Fermer" onclick="S.ov='';render()">${I.x}</button>
+  ${meuf(104,'wink')}
+  <h2>Tes 10 décodages<br>sont passés.</h2>
+  <p class="sub" style="text-align:center;margin:0">Ils reviennent lundi. Besoin d’un coup de main avant&nbsp;?</p>
+  <div class="shop">${packs()}</div>
+  <div class="fine">Les décodages achetés n’expirent pas.</div>
+  <button class="lk" style="align-self:center;margin-top:6px" onclick="S.ov='';render()">Plus tard</button>
+ </div>`;
+ if(S.ov==='dload')return `<div class="ov">${meuf(150,'side')}<p class="big" style="font-size:28px;margin-top:12px;text-align:center">Je lis entre les lignes…</p><p class="sub" style="text-align:center">Respire, on regarde ça ensemble.</p></div>`;
  if(S.ov==='analyse')return `<div class="ov">${meuf(150,'side')}${gauge(S.p,'ANALYSE EN COURS…')}<p class="sub" style="text-align:center">Je lis son message. Courage.</p></div>`;
  if(S.ov==='story')return `<div class="ov" style="gap:18px"><div class="story">
   <div style="font-family:Anton;font-size:18px;letter-spacing:.5px">CHAROMÈTRE</div>
@@ -362,14 +465,20 @@ const EX={
   ['Tout le monde vote : Léger, Confirmé ou Légendaire','Les plus drôles remontent en tendance','Passer son message en tête pendant 24 h : 0,99 €','C’est ce qui les fait revenir chaque jour'],'Vote sur un message'],
  clash:['3','Le clash','Chaque jour, tu choisis un message et tu lances le défi « Clache-le mieux que moi ».',
   ['Elles écrivent leur meilleure réplique','Les autres mettent des cœurs','La plus aimée passe en tête'],'Écris ta réplique et envoie-la'],
- abo:['5','Ce qui se paie','2 analyses gratuites, puis l’abonnement. En plus, des petits achats à l’unité.',
-  ['Abonnement : 5 € par mois, ou 39 € par an','Ta réplique en vocal avec ta voix clonée : 1,99 €','La vraie Fatima répond, 10 places par semaine : 4,99 €','Passer en tête de la commu pendant 24 h : 0,99 €','La commu, les votes et le clash restent gratuits'],'Essaie un achat : rien n’est payé, c’est une démo'],
+ decode:['5','Décode son message','Pour les messages de son copain : elle colle ce qu’il lui a écrit, l’appli l’aide à y voir clair et à savoir quoi répondre.',
+  ['Son ton, ce qui reste flou, les signaux d’alerte','Jamais de « il te ment » : aucune IA ne peut le savoir','3 réponses au choix : calme, douce ou ferme','Elle copie la réponse et l’envoie sur WhatsApp ou par SMS','1 décodage offert, puis l’abonnement (10 par semaine), puis les packs'],'Choisis un exemple et appuie sur « Décoder »'],
+ decode_res:['5','Le décodage','Elle comprend ce qu’il dit vraiment, puis elle choisit sa réponse.',
+  ['Les signaux d’alerte en rouge quand il y en a','Menace ou contrôle : le 3919 s’affiche, même sans abonnement','3 tons de réponse, et « Reformuler » pour une autre version','Un conseil : pas obligée de répondre à chaud'],'Essaie l’exemple « Il te contrôle »'],
+ credits:['5','Les packs','Une abonnée a utilisé ses 10 décodages de la semaine.',
+  ['Ils reviennent chaque lundi','5 décodages en plus : 1,99 €','15 décodages en plus : 4,99 €','Les décodages achetés n’expirent pas'],'Achète un pack : rien n’est payé, c’est une démo'],
+ abo:['6','Ce qui se paie','Charomètre : 2 analyses gratuites. Décode : 1 offerte. Ensuite, l’abonnement.',
+  ['Abonnement : 5 € par mois, ou 39 € par an','Il inclut 10 décodages par semaine','Au-delà : packs de 5 (1,99\u00a0€) ou de 15 (4,99\u00a0€)','Ta réplique en vocal avec ta voix clonée : 1,99 €','La vraie Fatima répond, 10 places par semaine : 4,99 €','Passer en tête de la commu pendant 24 h : 0,99 €','La commu, les votes et le clash restent gratuits'],'Essaie un achat : rien n’est payé, c’est une démo'],
  top:['4','Le top','Le rendez-vous de la semaine, avec toi au centre.',
   ['Le charo de la semaine : le plus voté « Légendaire »','Ton live du dimanche : tu lis les gagnants','Le classement des meilleures clasheuses'],'Active le rappel du live']
 };
-function explain(){const e=EX[S.ov==='abo'?'abo':S.screen];const cur=S.ov==='abo'?'abo':S.screen==='resultat'?'accueil':S.screen;
- return `<div class="steps">${TABS.map((t,i)=>`<button class="${cur===t[0]?'on':''}" onclick="go('${t[0]}')">${i+1}. ${t[1]}</button>`).join('')}<button class="${cur==='abo'?'on':''}" onclick="S.ov='abo';render()">5. Abonnement</button></div>
- <div class="n">${e[0]} / 5</div><h2>${e[1]}</h2><p>${e[2]}</p><ul>${e[3].map(x=>`<li>${x}</li>`).join('')}</ul><span class="try">${e[4]}</span>`}
+function explain(){const e=EX[S.ov==='abo'||S.ov==='credits'?S.ov:S.screen];const cur=S.ov==='abo'?'abo':(PARENT[S.screen]||S.screen);
+ return `<div class="steps">${TABS.map((t,i)=>`<button class="${cur===t[0]?'on':''}" onclick="go('${t[0]}')">${i+1}. ${t[1]}</button>`).join('')}<button class="${cur==='abo'?'on':''}" onclick="S.ov='abo';render()">6. Abonnement</button></div>
+ <div class="n">${e[0]} / 6</div><h2>${e[1]}</h2><p>${e[2]}</p><ul>${e[3].map(x=>`<li>${x}</li>`).join('')}</ul><span class="try">${e[4]}</span>`}
 const CK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#140E16" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
 const SHOP=[
  {k:'vocal',i:'mic',c:'var(--li)',n:'Ta réplique en vocal',d:'Avec la voix IA de Fatima',p:'1,99 €'},
@@ -384,7 +493,7 @@ function abonner(){S.premium=true;S.ov='';S.screen='accueil';toast('Bienvenue en
 function render(){
  $('scr').innerHTML=V[S.screen]();
  $('expl').innerHTML=explain();
- $('tabs').innerHTML=TABS.map(t=>`<button class="tab ${S.screen===t[0]||(t[0]==='accueil'&&S.screen==='resultat')?'on':''}" onclick="go('${t[0]}')">${I[t[2]]}${t[1]}</button>`).join('');
+ $('tabs').innerHTML=TABS.map(t=>`<button class="tab ${(PARENT[S.screen]||S.screen)===t[0]?'on':''}" onclick="go('${t[0]}')">${I[t[2]]}${t[1]}</button>`).join('');
  document.querySelectorAll('.ov,.abo,.toast').forEach(e=>e.remove());
  if(S.screen==='resultat')drawVerdict(S.vp||0,false);
  const o=overlay(); if(o)$('phone').insertAdjacentHTML('beforeend',o);
