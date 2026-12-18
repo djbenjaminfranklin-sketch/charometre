@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Charomètre · maquette</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F0FF;--ink:#1A1035;--muted:#5E567E;--vio:#6D2BFF;--vio2:#EDE4FF;--mint:#1FD89E;--mint2:#DDFBF0;--blue:#2F6BFF;--blue2:#E3ECFF;--red:#F0284A;--red2:#FFE3E8;--card:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--vio);display:flex;align-items:center;justify-content:center;gap:64px;overflow:hidden;position:relative}
+.blob{position:absolute;border-radius:50%;z-index:0}
+.b1{width:420px;height:420px;background:var(--mint);left:-120px;top:-140px}
+.b2{width:300px;height:300px;background:var(--blue);right:-80px;bottom:-60px}
+.b3{width:140px;height:140px;background:var(--red);right:22%;top:8%}
+.side{position:relative;z-index:1;color:#fff;max-width:340px}
+.side h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:64px;line-height:.95;margin:0 0 16px;letter-spacing:-1px}
+.side p{font-size:18px;line-height:1.5;margin:0;opacity:.95}
+.side .by{display:inline-block;margin-top:24px;background:#fff;color:var(--vio);font-weight:700;padding:10px 16px;border-radius:999px}
+.phone{position:relative;z-index:1;width:390px;height:844px;background:var(--bg);border-radius:48px;border:10px solid #0E0820;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(14,8,32,.45)}
+@media (max-width:820px){body{background:var(--bg)}.side,.blob{display:none}.phone{width:100%;height:100%;border:0;border-radius:0;box-shadow:none}}
+.scr{flex:1;overflow-y:auto;padding:22px 18px 24px;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+h2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:30px;margin:0;letter-spacing:-.5px}
+h3{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:20px;margin:0}
+.sub{color:var(--muted);font-size:15px;margin:6px 0 0}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.logo{display:flex;align-items:center;gap:8px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px}
+.logo i{width:34px;height:34px;border-radius:11px;background:var(--vio);display:grid;place-items:center}
+.fn{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:4px 12px 4px 4px;font-size:13px;font-weight:700}
+.fn b{width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:12px}
+.hero{background:var(--vio);color:#fff;border-radius:28px;padding:24px 22px;position:relative;overflow:hidden}
+.hero h2{font-size:34px;line-height:1;position:relative}
+.hero p{position:relative;margin:10px 0 20px;font-size:16px;line-height:1.4}
+.hero .c1{position:absolute;width:150px;height:150px;border-radius:50%;background:var(--mint);right:-50px;top:-50px}
+.hero .c2{position:absolute;width:46px;height:46px;border-radius:50%;background:var(--red);right:96px;top:18px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border:0;border-radius:18px;font:700 16px Inter,sans-serif;cursor:pointer;position:relative}
+.btn.mint{background:var(--mint);color:var(--ink)}
+.btn.vio{background:var(--vio);color:#fff}
+.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.btn:active{transform:scale(.98)}
+.safe{display:flex;align-items:center;gap:6px;font-size:13px;margin-top:12px;position:relative}
+.sec{margin:26px 0 12px;display:flex;justify-content:space-between;align-items:baseline}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border:0;border-radius:22px;padding:16px;text-align:left;cursor:pointer;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;font-family:Inter,sans-serif;color:var(--ink)}
+.tile b{font-family:'Bricolage Grotesque',sans-serif;font-size:19px;line-height:1.05;display:block}
+.tile span{font-size:13px;font-weight:600}
+.card{background:var(--card);border-radius:24px;padding:16px;margin-bottom:14px}
+.dmh{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:13px;color:var(--muted)}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(#9b8fc9,#c9bfe6);filter:blur(3px)}
+.blur{filter:blur(5px);font-weight:700;color:var(--ink)}
+.pill{background:var(--vio2);color:var(--vio);font-weight:700;font-size:11px;padding:4px 8px;border-radius:999px;display:inline-flex;align-items:center;gap:4px}
+.bub{background:#EEE9F8;border-radius:18px 18px 18px 6px;padding:10px 14px;font-size:15px;line-height:1.35;margin-bottom:6px;max-width:88%;width:fit-content}
+.score{display:flex;align-items:flex-end;gap:6px}
+.score .n{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:76px;line-height:.85;color:var(--red)}
+.score .d{font-size:20px;font-weight:700;color:var(--muted);padding-bottom:6px}
+.lvl{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px;margin-left:auto;align-self:center}
+.bar{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:14px 0 4px}
+.bar i{height:12px;border-radius:4px;background:#ECE6F7}
+.bar i.on{background:var(--red)}
+.bar i.on.m{background:var(--mint)}.bar i.on.b{background:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--red2);color:#B0122E;font-weight:700;font-size:13px;padding:8px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+.rep{background:var(--ink);color:#fff;border-radius:24px;padding:18px;margin-bottom:14px}
+.rep q{display:block;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:21px;line-height:1.25;margin:10px 0 14px;quotes:"«\00a0" "\00a0»"}
+.rep .who{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--mint)}
+.rep button{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35);border-radius:14px;min-height:44px;padding:0 14px;font:600 14px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.row{display:flex;gap:10px}
+.back{width:44px;height:44px;border-radius:14px;border:0;background:#fff;display:grid;place-items:center;cursor:pointer}
+.votes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.vote{border:2px solid transparent;border-radius:16px;padding:8px 4px;cursor:pointer;font:700 12px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;justify-content:center}
+.vote em{font-style:normal;font-size:16px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800}
+.v0{background:var(--mint2);color:#0B6B4D}.v1{background:var(--blue2);color:#1A47B8}.v2{background:var(--red2);color:#B0122E}
+.v0.sel{border-color:#0B6B4D}.v1.sel{border-color:#1A47B8}.v2.sel{border-color:#B0122E}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13px;color:var(--muted)}
+.link{background:none;border:0;color:var(--vio);font:700 14px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0}
+.seg{display:flex;background:#fff;border-radius:14px;padding:4px;gap:4px;margin:14px 0}
+.seg button{flex:1;border:0;background:transparent;border-radius:10px;min-height:40px;font:700 14px Inter,sans-serif;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff}
+.defi{background:var(--blue);color:#fff;border-radius:26px;padding:18px;margin:16px 0}
+.defi .bub{background:rgba(255,255,255,.18);color:#fff}
+.timer{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--blue);font-weight:800;font-size:13px;padding:6px 10px;border-radius:999px}
+.compose{display:flex;gap:8px;margin-bottom:16px}
+.compose input{flex:1;min-height:52px;border-radius:16px;border:2px solid #DCD3F2;padding:0 14px;font:500 15px Inter,sans-serif;background:#fff;color:var(--ink)}
+.compose input:focus{outline:none;border-color:var(--vio)}
+.compose button{width:52px;border:0;border-radius:16px;background:var(--vio);display:grid;place-items:center;cursor:pointer}
+.reply{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:20px;padding:14px;margin-bottom:10px}
+.reply .t{flex:1;font-size:15px;line-height:1.4}
+.reply .t b{display:flex;align-items:center;gap:6px;font-size:13px;margin-bottom:4px}
+.lead{background:var(--mint);color:var(--ink);font-size:11px;padding:3px 8px;border-radius:999px}
+.heart{border:0;background:var(--vio2);border-radius:14px;min-width:52px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font:800 13px Inter,sans-serif;color:var(--vio)}
+.heart.on{background:var(--red);color:#fff}
+.win{background:var(--red);color:#fff;border-radius:28px;padding:20px;position:relative;overflow:hidden}
+.win .bub{background:rgba(255,255,255,.2);color:#fff}
+.win .c{position:absolute;width:120px;height:120px;border-radius:50%;background:#FF6B85;right:-30px;top:-30px}
+.crown{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;position:relative;margin-bottom:12px}
+.live{background:var(--ink);color:#fff;border-radius:24px;padding:18px;margin:14px 0;display:flex;gap:14px;align-items:center}
+.live .ic{width:56px;height:56px;border-radius:18px;background:var(--vio);display:grid;place-items:center;flex:none}
+.live button{margin-top:10px;min-height:44px;border:0;border-radius:12px;padding:0 14px;font:700 14px Inter,sans-serif;cursor:pointer;background:var(--mint);color:var(--ink)}
+.live button.on{background:#fff}
+.rank{display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:12px 14px;margin-bottom:8px}
+.rank .r{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-family:'Bricolage Grotesque',sans-serif;font-size:17px;flex:none}
+.rank .nm{flex:1;font-weight:700;font-size:15px}
+.rank .nm small{display:block;font-weight:600;font-size:12px;color:var(--muted);margin-top:2px}
+.rank .pt{font-weight:800;font-size:15px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;padding:8px 6px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #E7E0F5}
+.tab{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font:700 11px Inter,sans-serif;color:#7A7299;cursor:pointer;min-height:50px;justify-content:center;border-radius:14px}
+.tab.on{color:var(--vio)}
+.tab.on svg{background:var(--vio2);border-radius:10px}
+.tab svg{width:44px;height:30px;padding:4px 10px}
+.overlay{position:absolute;inset:0;background:rgba(14,8,32,.7);display:flex;align-items:center;justify-content:center;padding:24px;z-index:5}
+.anal{background:#fff;border-radius:28px;padding:26px;width:100%;text-align:center}
+.gauge{width:120px;height:120px;margin:0 auto 14px;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.gauge{animation:none}}
+.steps{text-align:left;margin-top:16px;display:flex;flex-direction:column;gap:10px;font-weight:600;font-size:15px}
+.steps div{display:flex;gap:10px;align-items:center;color:#B3ABCB}
+.steps div.ok{color:var(--ink)}
+.story{width:250px;aspect-ratio:9/16;border-radius:26px;background:var(--vio);color:#fff;padding:20px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.story .c1{position:absolute;width:160px;height:160px;border-radius:50%;background:var(--mint);left:-60px;bottom:-50px}
+.story .c2{position:absolute;width:80px;height:80px;border-radius:50%;background:var(--red);right:-20px;top:90px}
+.toast{position:absolute;left:18px;right:18px;bottom:92px;background:var(--ink);color:#fff;border-radius:16px;padding:14px 16px;font-weight:600;font-size:14px;display:flex;gap:10px;align-items:center;z-index:6}
+.phone{position:relative}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="side">
+  <h1>Charomètre</h1>
+  <p>Envoie le message reçu, découvre son niveau de charo, et laisse la commu voter et clacher.</p>
+  <span class="by">L’appli de Fatima Nine</span>
+</div>
+<div class="phone" id="phone">
+  <main class="scr" id="scr"></main>
+  <nav class="tabs" id="tabs"></nav>
+</div>
+
+<script>
+const I={
+ gauge:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/></svg>',
+ up:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>',
+ lock:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+ back:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A1035" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+ flag:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>',
+ redo:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>',
+ send:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+ heart:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg>',
+ bolt:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
+ clock:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+ crown:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 12H5z"/></svg>',
+ live:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/></svg>',
+ check:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1FD89E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>',
+ dot:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D6CEE9" stroke-width="2.6"><circle cx="12" cy="12" r="8"/></svg>',
+ x:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ t1:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></svg>',
+ t2:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12v9H8l-4 3z"/><path d="M20 9v10l-3-2h-6"/></svg>',
+ t3:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
+ t4:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 21h8"/></svg>'
+};
+const LV=['Léger','Confirmé','Légendaire'];
+const S={screen:'accueil',rep:0,toast:'',overlay:'',step:0,filter:'t',rappel:false,
+ posts:[
+  {who:'Anonyme · Toulouse · il y a 2 h',msg:['Salut princesse','Moi c’est le genre de mec qui a une Golf 8 et un cœur en or','Tu m’appelles\u00a0?'],v:[312,1204,876],mine:-1},
+  {who:'Anonyme · Marseille · il y a 5 h',msg:['J’ai vu ta story au resto','La prochaine fois c’est moi qui invite… chez moi, je fais très bien les pâtes'],v:[540,980,402],mine:-1},
+  {who:'Anonyme · Lyon · hier',msg:['Réponds au moins','Je t’ai mis un like y a 3 semaines'],v:[210,640,1530],mine:-1}
+ ],
+ replies:[
+  {a:'Lina',t:'Le seul problème que j’ai, c’est le réseau quand tu m’écris.',l:842,on:false},
+  {a:'Sarah K.',t:'Si, j’ai un problème : je lis encore mes messages.',l:615,on:false},
+  {a:'Inès',t:'Célibataire par choix. Toi, par décision du jury.',l:1290,on:false},
+  {a:'Nour',t:'Mon problème ? J’ai des critères. Toi, t’as un forfait.',l:388,on:false}
+ ]};
+const REPS=[
+ 'Un T3 et zéro orthographe\u00a0? Garde ton jacuzzi, t’as déjà assez de bulles dans la tête.',
+ 'Trois pièces et pas une seule idée. Belle surface, mauvais locataire.',
+ 'Je monte pas chez toi, je monte en grade. Toi, reste au rez-de-chaussée.'
+];
+const $=s=>document.getElementById(s);
+function go(s){S.screen=s;render();$('scr').scrollTop=0}
+function dm(msg,dark){return `<div class="dmh"><div class="av"></div><div><span class="blur"${dark?' style="color:#fff"':''}>mehdi.31_off</span><br><span class="pill"${dark?' style="background:#fff"':''}>${I.lock} Nom masqué</span></div></div>`+msg.map(m=>`<div class="bub">${m}</div>`).join('')}
+function bar(n,cls){let h='';for(let i=0;i<10;i++)h+=`<i class="${i<n?'on '+cls:''}"></i>`;return `<div class="bar">${h}</div>`}
+
+const V={
+accueil:()=>`
+ <div class="top"><div class="logo"><i>${I.gauge}</i>Charomètre</div><div class="fn"><b>FN</b>Fatima Nine</div></div>
+ <section class="hero"><div class="c1"></div><div class="c2"></div>
+  <h2>Il t’a écrit<br>quoi&nbsp;?</h2>
+  <p>Envoie la capture.<br>On mesure son niveau de charo.</p>
+  <button class="btn mint" onclick="analyse()">${I.up} Envoyer une capture</button>
+  <div class="safe">${I.lock} Noms et photos floutés automatiquement</div>
+ </section>
+ <div class="sec"><h3>Dans la commu</h3></div>
+ <div class="grid2">
+  <button class="tile" style="background:var(--red);color:#fff" onclick="go('top')"><span>${I.crown}</span><b>Charo de la semaine</b><span>2 184 votes</span></button>
+  <button class="tile" style="background:var(--blue);color:#fff" onclick="go('clash')"><span>${I.bolt}</span><b>Clache-le mieux que moi</b><span>Défi du jour</span></button>
+  <button class="tile" style="background:var(--mint)" onclick="go('commu')"><span>${I.flag}</span><b>Votez pour les derniers charos</b><span>3 nouveaux</span></button>
+  <button class="tile" style="background:#fff" onclick="go('top')"><span style="color:var(--vio)">${I.t4.replace('<svg','<svg width="20" height="20"')}</span><b>Top clasheuses</b><span>Tu es 14<sup>e</sup></span></button>
+ </div>`,
+resultat:()=>`
+ <div class="top"><button class="back" aria-label="Retour" onclick="go('accueil')">${I.back}</button><h3>Verdict</h3><span style="width:44px"></span></div>
+ <div class="card">${dm(['Wsh la belle','J’ai un T3 avec jacuzzi à Blagnac','Tu montes ce soir ou quoi'])}</div>
+ <div class="card">
+  <div class="score"><span class="n">9,2</span><span class="d">/10</span><span class="lvl">Charo légendaire</span></div>
+  ${bar(9,'')}
+  <div class="sec" style="margin:16px 0 10px"><h3 style="font-size:17px">Red flags détectés</h3></div>
+  <div class="chips"><span class="chip">${I.flag} Le T3 au 2ᵉ message</span><span class="chip">${I.flag} Jacuzzi en argument</span><span class="chip">${I.flag} Zéro bonjour</span><span class="chip">${I.flag} Direct chez lui</span></div>
+ </div>
+ <div class="rep">
+  <div class="who"><span class="fn" style="padding:2px;background:transparent"><b>FN</b></span>La réplique de Fatima</div>
+  <q>${REPS[S.rep]}</q>
+  <button onclick="S.rep=(S.rep+1)%REPS.length;render()">${I.redo} Une autre réplique</button>
+ </div>
+ <div class="row"><button class="btn vio" onclick="S.overlay='story';render()">Partager en story</button><button class="btn ghost" onclick="publier()">Publier</button></div>`,
+commu:()=>`
+ <h2>La commu</h2><p class="sub">Il est à quel niveau&nbsp;? À vous de voter.</p>
+ <div class="seg"><button class="${S.filter==='t'?'on':''}" onclick="S.filter='t';render()">Tendance</button><button class="${S.filter==='r'?'on':''}" onclick="S.filter='r';render()">Récents</button></div>
+ ${S.posts.map((p,i)=>`<div class="card"><div style="font-size:12px;color:var(--muted);font-weight:600;margin-bottom:10px">${p.who}</div>${dm(p.msg)}
+  <div class="votes">${p.v.map((n,k)=>`<button class="vote v${k} ${p.mine===k?'sel':''}" onclick="vote(${i},${k})"><em>${n.toLocaleString('fr-FR')}</em>${LV[k]}</button>`).join('')}</div>
+  <div class="meta"><span>${(t=>t.toLocaleString('fr-FR')+(t>1?' votes':' vote'))(p.v.reduce((a,b)=>a+b,0))}</span><button class="link" onclick="go('clash')">${I.bolt} Clache-le</button></div></div>`).join('')}`,
+clash:()=>{const r=[...S.replies].sort((a,b)=>b.l-a.l);return `
+ <h2>Clache-le mieux<br>que moi</h2><p class="sub">Le défi du jour, choisi par Fatima.</p>
+ <div class="defi"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="font-weight:800">${I.bolt} Défi n°47</span><span class="timer">${I.clock} Fin dans 06 h 12</span></div>${dm(['Coucou t’es trop belle pour être célibataire','Sauf si t’as un problème\u00a0?'],true)}</div>
+ <div class="compose"><input id="draft" placeholder="Ta réplique…" aria-label="Ta réplique" onkeydown="if(event.key==='Enter')envoyer()"><button aria-label="Envoyer" onclick="envoyer()">${I.send}</button></div>
+ ${r.map((x,i)=>`<div class="reply"><div class="t"><b>${x.a}${i===0?'<span class="lead">En tête</span>':''}</b>${x.t}</div><button class="heart ${x.on?'on':''}" aria-label="J’aime" onclick="like('${x.a}')">${I.heart}${x.l.toLocaleString('fr-FR')}</button></div>`).join('')}`},
+top:()=>`
+ <h2>Charo de la semaine</h2><p class="sub">Élu par la commu, lu par Fatima en live.</p>
+ <div class="win" style="margin-top:16px"><div class="c"></div><div class="crown">${I.crown} Gagnant · semaine 51</div>${dm(['Je suis pas comme les autres','Moi j’ai une Rolex, elle est vraie à 80 %'],true)}
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-weight:700;font-size:14px;position:relative"><span>2 184 votes</span><span style="background:#fff;color:var(--red);padding:5px 10px;border-radius:999px;font-size:12px">Légendaire</span></div></div>
+ <div class="live"><div class="ic">${I.live}</div><div><b style="font-size:16px">Le live de Fatima</b><div style="font-size:14px;opacity:.85;margin-top:2px">Dimanche 21 h · elle lit les gagnants</div>
+  <button class="${S.rappel?'on':''}" onclick="S.rappel=!S.rappel;render()">${S.rappel?'Rappel activé':'Me rappeler'}</button></div></div>
+ <div class="sec"><h3>Top clasheuses</h3></div>
+ ${[['Inès','Reine du clash',3420,'var(--red)','#fff'],['Lina','Plume acérée',2980,'var(--vio)','#fff'],['Sarah K.','Zéro pitié',2410,'var(--blue)','#fff'],['Nour','Répartie express',1870,'var(--mint)','var(--ink)'],['Yasmine','Montante',1520,'#ECE6F7','var(--ink)']].map((x,i)=>`<div class="rank"><span class="r" style="background:${x[3]};color:${x[4]}">${i+1}</span><span class="nm">${x[0]}<small>${x[1]}</small></span><span class="pt">${x[2].toLocaleString('fr-FR')} pts</span></div>`).join('')}`
+};
+const TABS=[['accueil','Charomètre','t1'],['commu','Commu','t2'],['clash','Clash','t3'],['top','Top','t4']];
+function overlay(){
+ if(S.overlay==='analyse'){const st=['Lecture du message','Recherche des red flags','Fatima prépare sa réplique'];return `<div class="overlay"><div class="anal">
+  <svg class="gauge" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#EDE4FF" stroke-width="14"/><circle cx="60" cy="60" r="50" fill="none" stroke="#6D2BFF" stroke-width="14" stroke-linecap="round" stroke-dasharray="90 400"/><circle cx="60" cy="60" r="50" fill="none" stroke="#1FD89E" stroke-width="14" stroke-linecap="round" stroke-dasharray="40 400" stroke-dashoffset="-120"/></svg>
+  <h3>Analyse en cours…</h3><div class="steps">${st.map((t,i)=>`<div class="${i<S.step?'ok':''}">${i<S.step?I.check:I.dot}${t}</div>`).join('')}</div></div></div>`}
+ if(S.overlay==='story')return `<div class="overlay" style="flex-direction:column;gap:16px"><div class="story"><div class="c1"></div><div class="c2"></div>
+  <div style="display:flex;align-items:center;gap:6px;font-family:'Bricolage Grotesque';font-weight:800;position:relative">${I.gauge} Charomètre</div>
+  <div style="margin-top:auto;position:relative"><div style="font-family:'Bricolage Grotesque';font-weight:800;font-size:64px;line-height:.9">9,2<span style="font-size:20px">/10</span></div>
+  <div style="background:#fff;color:var(--red);font-weight:800;display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;margin:6px 0 12px">Charo légendaire</div>
+  <div style="background:#fff;color:var(--ink);border-radius:16px;padding:12px;font-size:13px;font-weight:600;line-height:1.35">«&nbsp;${REPS[S.rep]}&nbsp;»</div>
+  <div style="font-size:11px;font-weight:700;margin-top:10px;text-align:right">@fatimatlse</div></div></div>
+  <div class="row" style="width:250px"><button class="btn mint" onclick="S.overlay='';toast('Carte prête pour ta story Insta')">Partager</button><button class="btn" style="width:54px;background:rgba(255,255,255,.15)" aria-label="Fermer" onclick="S.overlay='';render()">${I.x}</button></div></div>`;
+ return ''}
+function render(){
+ $('scr').innerHTML=V[S.screen]();
+ $('tabs').innerHTML=TABS.map(t=>`<button class="tab ${S.screen===t[0]||(t[0]==='accueil'&&S.screen==='resultat')?'on':''}" onclick="go('${t[0]}')">${I[t[2]]}${t[1]}</button>`).join('');
+ document.querySelectorAll('.overlay,.toast').forEach(e=>e.remove());
+ const o=overlay(); if(o)$('phone').insertAdjacentHTML('beforeend',o);
+ if(S.toast)$('phone').insertAdjacentHTML('beforeend',`<div class="toast">${I.check}${S.toast}</div>`);
+}
+function toast(t){S.toast=t;render();clearTimeout(window._t);window._t=setTimeout(()=>{S.toast='';render()},2400)}
+function analyse(){S.overlay='analyse';S.step=0;render();[1,2,3].forEach(n=>setTimeout(()=>{S.step=n;render()},n*650));setTimeout(()=>{S.overlay='';S.screen='resultat';render();$('scr').scrollTop=0},2300)}
+function publier(){if(!S.published){S.posts.unshift({who:'Toi · à l’instant',msg:['Wsh la belle','J’ai un T3 avec jacuzzi à Blagnac','Tu montes ce soir ou quoi'],v:[0,0,1],mine:2});S.published=true}go('commu');toast('Publié anonymement dans la commu')}
+function vote(i,k){const p=S.posts[i];if(p.mine===k){p.v[k]--;p.mine=-1}else{if(p.mine>=0)p.v[p.mine]--;p.v[k]++;p.mine=k}render()}
+function like(a){const x=S.replies.find(r=>r.a===a);x.on=!x.on;x.l+=x.on?1:-1;render()}
+function envoyer(){const v=$('draft').value.trim();if(!v)return;S.replies.push({a:'Toi',t:v,l:0,on:false});render();toast('Réplique envoyée, la commu vote')}
+render();
+</script>
+</body>
+</html>
