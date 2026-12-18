@@ -143,6 +143,8 @@ body{font-family:Manrope,system-ui,sans-serif;color:var(--tx);background:var(--p
 .abo li i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--pk);display:grid;place-items:center}
 .abo .fine{font-size:12px;color:var(--mu);text-align:center;margin-top:10px;line-height:1.4}
 .steps{flex-wrap:wrap}
+.hface{display:block;width:180px;height:180px;border-radius:50%;margin:16px auto 6px;border:5px solid #fff;box-shadow:0 0 0 6px var(--pk)}
+.hcap{text-align:center;margin:12px 0 22px}.hcap .stk{font-size:14px}
 .toast{position:absolute;left:18px;right:18px;bottom:92px;background:var(--tx);color:#140E16;border-radius:16px;padding:14px 16px;font-weight:700;font-size:14px;display:flex;gap:10px;align-items:center;z-index:6}
 </style>
 </head>
@@ -250,7 +252,8 @@ accueil:()=>`
  <p class="sub center" style="color:var(--tx)">Envoie la capture, je te dis s’il est charo.</p>
  <div class="center">${S.premium?'<span class="quota"><b>Illimité</b> · abonnée</span>':`<span class="quota" onclick="S.ov='abo';render()" style="cursor:pointer">Gratuit : <b>${2-S.used} ${2-S.used>1?'analyses':'analyse'}</b> restante${2-S.used>1?'s':''}</span>`}</div>
  <div style="margin-top:14px">${gauge(0,'CHARO À 0 % : ENVOIE-MOI ÇA')}</div>
- ${meuf(190,'side')}
+ <div class="hface face" id="hface"></div>
+ <div class="hcap"><span class="stk">plus il est charo, plus il craque</span></div>
  <div class="panel">
   <div class="rb">
    <button onclick="analyse()"><i style="background:var(--pk)">${I.cam}</i><b>CAPTURE</b></button>
@@ -373,6 +376,9 @@ function drawVerdict(p,anim){const r=$('verd');if(!r)return;const l=lvl(p);
 function playVerdict(t){const t0=performance.now(),d=2600;
  const step=now=>{if(S.screen!=='resultat'||!$('verd'))return;const k=Math.min(1,(now-t0)/d),e=k<.45?k*.6:.27+(k-.45)/.55*.73;S.vp=t*Math.min(1,e);drawVerdict(S.vp,true);if(k<1)requestAnimationFrame(step)};
  requestAnimationFrame(step)}
+const TEASE=[[12,'CHARO À 12 % : BG TRANQUILLE'],[45,'CHARO À 45 % : LOURD'],[72,'CHARO À 72 % : CONFIRMÉ'],[92,'CHARO À 92 % : FUIS MA SŒUR']];
+let tk=-1;setInterval(()=>{const h=$('hface');if(S.screen!=='accueil'||S.ov||!h)return;tk=(tk+1)%4;const [p,l]=TEASE[tk];
+ setNeedle(p);const g=document.querySelector('.glab');if(g)g.textContent=l;const v=lvl(p);h.className='hface face'+(v?` l${v} s${v}`:'')},1500);
 render();
 </script>
 </body>
