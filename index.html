@@ -130,6 +130,19 @@ body{font-family:Manrope,system-ui,sans-serif;color:var(--tx);background:var(--p
 .vflag{position:absolute;top:-40px;width:26px;height:30px;z-index:1}
 .vpile{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(transparent,rgba(255,59,92,.32))}
 @media (prefers-reduced-motion:reduce){.s1,.s2,.s3{animation:none}}
+.quota{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:var(--c1);border-radius:12px;padding:7px 12px;font-size:13px;font-weight:700;color:var(--mu)}
+.quota b{color:var(--pk)}
+.abo{position:absolute;inset:0;background:var(--bg);z-index:5;display:flex;flex-direction:column;padding:26px 22px 24px;overflow-y:auto}
+.abo .x{position:absolute;right:18px;top:18px}
+.abo h2{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:40px;line-height:.98;margin:4px 0 6px;text-align:center}
+.abo .price{display:flex;align-items:baseline;justify-content:center;gap:6px;margin:10px 0 4px}
+.abo .price b{font-family:Anton,sans-serif;font-weight:400;font-size:66px;color:var(--pk);line-height:1}
+.abo .price span{font-weight:800;font-size:17px;color:var(--mu)}
+.abo ul{list-style:none;margin:14px 0 6px;padding:0}
+.abo li{display:flex;gap:12px;align-items:center;background:var(--c1);border-radius:16px;padding:12px 14px;margin-bottom:8px;font-size:15px;font-weight:700}
+.abo li i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--pk);display:grid;place-items:center}
+.abo .fine{font-size:12px;color:var(--mu);text-align:center;margin-top:10px;line-height:1.4}
+.steps{flex-wrap:wrap}
 .toast{position:absolute;left:18px;right:18px;bottom:92px;background:var(--tx);color:#140E16;border-radius:16px;padding:14px 16px;font-weight:700;font-size:14px;display:flex;gap:10px;align-items:center;z-index:6}
 </style>
 </head>
@@ -208,7 +221,7 @@ const I={
  t4:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 21h8"/></svg>'
 };
 const LV=['Léger','Confirmé','Légendaire'];
-const S={screen:'accueil',rep:0,toast:'',ov:'',p:0,filter:'t',rappel:false,
+const S={used:0,premium:false,screen:'accueil',rep:0,toast:'',ov:'',p:0,filter:'t',rappel:false,
  posts:[
   {who:'Anonyme · Toulouse · il y a 2 h',msg:['Salut princesse','Moi c’est le genre de mec qui a une Golf 8 et un cœur en or','Tu m’appelles\u00a0?'],v:[312,1204,876],mine:-1},
   {who:'Anonyme · Marseille · il y a 5 h',msg:['J’ai vu ta story au resto','La prochaine fois c’est moi qui invite… chez moi, je fais très bien les pâtes'],v:[540,980,402],mine:-1},
@@ -227,7 +240,7 @@ const REPS=[
 ];
 const $=s=>document.getElementById(s);
 const fr=n=>n.toLocaleString('fr-FR');
-function go(s){S.screen=s;render();$('scr').scrollTop=0}
+function go(s){S.screen=s;S.ov='';render();$('scr').scrollTop=0}
 function dm(msg){return `<div class="dmh"><div class="av"></div><div><span class="blur">mehdi.31_off</span><br><span class="lock">${I.lock} Nom masqué</span></div></div>`+msg.map(m=>`<div class="bub">${m}</div>`).join('')}
 
 const V={
@@ -235,6 +248,7 @@ accueil:()=>`
  <div class="hd"><span class="brand">CHARO<span>MÈTRE</span><small>by <b>Fatima Nine</b></small></span><button class="ib" aria-label="Réglages">${I.set}</button></div>
  <h1 class="big center" style="font-size:54px">Il t’a écrit<br>quoi&nbsp;?</h1>
  <p class="sub center" style="color:var(--tx)">Envoie la capture, je te dis s’il est charo.</p>
+ <div class="center">${S.premium?'<span class="quota"><b>Illimité</b> · abonnée</span>':`<span class="quota" onclick="S.ov='abo';render()" style="cursor:pointer">Gratuit : <b>${2-S.used} ${2-S.used>1?'analyses':'analyse'}</b> restante${2-S.used>1?'s':''}</span>`}</div>
  <div style="margin-top:14px">${gauge(0,'CHARO À 0 % : ENVOIE-MOI ÇA')}</div>
  ${meuf(190,'side')}
  <div class="panel">
@@ -281,6 +295,21 @@ top:()=>`
 };
 const TABS=[['accueil','Charomètre','t1'],['commu','Commu','t2'],['clash','Clash','t3'],['top','Top','t4']];
 function overlay(){
+ if(S.ov==='abo')return `<div class="abo">
+  <button class="ib x" aria-label="Fermer" onclick="S.ov='';render()">${I.x}</button>
+  ${meuf(120,'glasses')}
+  <h2>Tes 2 analyses<br>sont passées.</h2>
+  <p class="sub" style="text-align:center;margin:0">Les charos, eux, continuent d’écrire.</p>
+  <div class="price"><b>5&nbsp;€</b><span>/ mois</span></div>
+  <ul>
+   <li><i>${CK}</i>Analyses illimitées</li>
+   <li><i>${CK}</i>Les répliques de Fatima, niveau légende</li>
+   <li><i>${CK}</i>Cartes story sans limite</li>
+  </ul>
+  <button class="btn pk" onclick="abonner()">Je passe en illimité</button>
+  <button class="lk" style="align-self:center;margin-top:6px" onclick="S.ov='';render()">Plus tard</button>
+  <div class="fine">Sans engagement, résiliable à tout moment.<br>La commu, les votes et le clash restent gratuits.</div>
+ </div>`;
  if(S.ov==='analyse')return `<div class="ov">${meuf(150,'side')}${gauge(S.p,'ANALYSE EN COURS…')}<p class="sub" style="text-align:center">Je lis son message. Courage.</p></div>`;
  if(S.ov==='story')return `<div class="ov" style="gap:18px"><div class="story">
   <div style="font-family:Anton;font-size:18px;letter-spacing:.5px">CHAROMÈTRE</div>
@@ -300,24 +329,28 @@ const EX={
   ['Tout le monde vote : Léger, Confirmé ou Légendaire','Les plus drôles remontent en tendance','C’est ce qui les fait revenir chaque jour'],'Vote sur un message'],
  clash:['3','Le clash','Chaque jour, tu choisis un message et tu lances le défi « Clache-le mieux que moi ».',
   ['Elles écrivent leur meilleure réplique','Les autres mettent des cœurs','La plus aimée passe en tête'],'Écris ta réplique et envoie-la'],
+ abo:['5','L’abonnement','Les 2 premières analyses sont gratuites. Ensuite, c’est 5 € par mois.',
+  ['Analyses illimitées','Tes répliques, niveau légende','Cartes story sans limite','La commu, les votes et le clash restent gratuits : c’est ce qui fait revenir les filles'],'Essaie « Je passe en illimité »'],
  top:['4','Le top','Le rendez-vous de la semaine, avec toi au centre.',
   ['Le charo de la semaine : le plus voté « Légendaire »','Ton live du dimanche : tu lis les gagnants','Le classement des meilleures clasheuses'],'Active le rappel du live']
 };
-function explain(){const e=EX[S.screen];const cur=S.screen==='resultat'?'accueil':S.screen;
- return `<div class="steps">${TABS.map((t,i)=>`<button class="${cur===t[0]?'on':''}" onclick="go('${t[0]}')">${i+1}. ${t[1]}</button>`).join('')}</div>
- <div class="n">${e[0]} / 4</div><h2>${e[1]}</h2><p>${e[2]}</p><ul>${e[3].map(x=>`<li>${x}</li>`).join('')}</ul><span class="try">${e[4]}</span>`}
+function explain(){const e=EX[S.ov==='abo'?'abo':S.screen];const cur=S.ov==='abo'?'abo':S.screen==='resultat'?'accueil':S.screen;
+ return `<div class="steps">${TABS.map((t,i)=>`<button class="${cur===t[0]?'on':''}" onclick="go('${t[0]}')">${i+1}. ${t[1]}</button>`).join('')}<button class="${cur==='abo'?'on':''}" onclick="S.ov='abo';render()">5. Abonnement</button></div>
+ <div class="n">${e[0]} / 5</div><h2>${e[1]}</h2><p>${e[2]}</p><ul>${e[3].map(x=>`<li>${x}</li>`).join('')}</ul><span class="try">${e[4]}</span>`}
+const CK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#140E16" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+function abonner(){S.premium=true;S.ov='';S.screen='accueil';toast('Bienvenue en illimité (démo, aucun paiement)')}
 function render(){
  $('scr').innerHTML=V[S.screen]();
  $('expl').innerHTML=explain();
  $('tabs').innerHTML=TABS.map(t=>`<button class="tab ${S.screen===t[0]||(t[0]==='accueil'&&S.screen==='resultat')?'on':''}" onclick="go('${t[0]}')">${I[t[2]]}${t[1]}</button>`).join('');
- document.querySelectorAll('.ov,.toast').forEach(e=>e.remove());
+ document.querySelectorAll('.ov,.abo,.toast').forEach(e=>e.remove());
  if(S.screen==='resultat')drawVerdict(S.vp||0,false);
  const o=overlay(); if(o)$('phone').insertAdjacentHTML('beforeend',o);
  if(S.toast)$('phone').insertAdjacentHTML('beforeend',`<div class="toast">${I.check}${S.toast}</div>`);
 }
 function setNeedle(p){S.p=p;document.querySelectorAll('.needle').forEach(n=>n.style.transform=`rotate(${p*1.8}deg)`)}
 function toast(t){S.toast=t;render();clearTimeout(window._t);window._t=setTimeout(()=>{S.toast='';render()},2400)}
-function analyse(){S.ov='analyse';S.p=0;render();setTimeout(()=>setNeedle(55),80);setTimeout(()=>setNeedle(35),900);setTimeout(()=>setNeedle(80),1500);setTimeout(()=>{S.ov='';S.screen='resultat';S.vp=0;render();$('scr').scrollTop=0;playVerdict(92)},2300)}
+function analyse(){if(!S.premium&&S.used>=2){S.ov='abo';render();return}if(!S.premium)S.used++;S.ov='analyse';S.p=0;render();setTimeout(()=>setNeedle(55),80);setTimeout(()=>setNeedle(35),900);setTimeout(()=>setNeedle(80),1500);setTimeout(()=>{S.ov='';S.screen='resultat';S.vp=0;render();$('scr').scrollTop=0;playVerdict(92)},2300)}
 function publier(){if(!S.published){S.posts.unshift({who:'Toi · à l’instant',msg:['Wsh la belle','J’ai un T3 avec jacuzzi à Blagnac','Tu montes ce soir ou quoi'],v:[0,0,1],mine:2});S.published=true}go('commu');toast('Publié anonymement dans la commu')}
 function vote(i,k){const p=S.posts[i];if(p.mine===k){p.v[k]--;p.mine=-1}else{if(p.mine>=0)p.v[p.mine]--;p.v[k]++;p.mine=k}render()}
 function like(a){const x=S.replies.find(r=>r.a===a);x.on=!x.on;x.l+=x.on?1:-1;render()}
