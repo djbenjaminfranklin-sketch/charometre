@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charomètre · planches du verdict</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0A10;--c1:#18131D;--c2:#241D2B;--tx:#F7F1F5;--mu:#B4A6B2;--pk:#FF4FA3;--pkd:#C42775;--li:#B98CFF;--bl:#7FD8FF;--rd:#FF3B5C}
+*{box-sizing:border-box}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--pk);color:#1B0B16;min-height:100vh;padding:34px 20px 50px}
+h1{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:60px;line-height:.95;margin:0;text-align:center}
+.lead{text-align:center;font-weight:700;font-size:18px;margin:10px 0 30px}
+.board{display:flex;flex-wrap:wrap;justify-content:center;gap:34px}
+.col{display:flex;flex-direction:column;align-items:center;gap:14px}
+.ttl{font-family:Anton,sans-serif;font-size:26px;text-transform:uppercase;letter-spacing:.3px}
+.ttl span{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#1B0B16;color:var(--pk);margin-right:8px;font-size:22px}
+.phone{position:relative;width:320px;height:640px;background:var(--bg);border:8px solid #000;border-radius:46px;overflow:hidden;color:var(--tx);box-shadow:0 24px 60px rgba(60,0,30,.45)}
+.ctl{width:320px;display:flex;align-items:center;gap:12px;background:#1B0B16;color:#fff;border-radius:18px;padding:10px 14px}
+.ctl input{flex:1;accent-color:#FF8CC6}
+.ctl button{border:0;border-radius:12px;background:var(--tx);color:#1B0B16;font:800 13px Manrope,sans-serif;padding:9px 12px;cursor:pointer}
+.ctl b{font-family:Anton,sans-serif;font-weight:400;font-size:20px;min-width:54px;text-align:right}
+.face{background:url(img/charo-tetes.jpg) 0 0/200% 200% no-repeat}
+.big{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;line-height:1;margin:0}
+.stk{display:inline-block;font-weight:800;background:#fff;color:var(--rd);border:3px solid var(--rd);border-radius:12px;padding:4px 12px;transform:rotate(-5deg);box-shadow:0 0 0 3px #fff;white-space:nowrap}
+.top{position:absolute;top:18px;left:0;right:0;text-align:center;font-family:Anton,sans-serif;font-size:17px;letter-spacing:.5px;z-index:3}
+.top span{color:var(--pk)}
+@keyframes sh1{0%,100%{transform:translate(0)}25%{transform:translate(-2px,1px)}75%{transform:translate(2px,-1px)}}
+@keyframes sh2{0%,100%{transform:translate(0) rotate(0)}25%{transform:translate(-5px,2px) rotate(-1.5deg)}75%{transform:translate(5px,-2px) rotate(1.5deg)}}
+@keyframes sh3{0%,100%{transform:translate(0) rotate(0) scale(1.04)}20%{transform:translate(-9px,4px) rotate(-3deg) scale(1.06)}60%{transform:translate(9px,-4px) rotate(3deg) scale(1.03)}}
+.s1{animation:sh1 .35s infinite}.s2{animation:sh2 .22s infinite}.s3{animation:sh3 .14s infinite}
+@keyframes stamp{0%{transform:scale(3) rotate(-14deg);opacity:0}70%{transform:scale(.9) rotate(-8deg);opacity:1}100%{transform:scale(1) rotate(-8deg);opacity:1}}
+
+/* ---- A : sa tête craque ---- */
+.a .ph{position:absolute;left:18px;right:18px;top:54px;height:330px;border-radius:30px;border:4px solid var(--pk);overflow:hidden}
+.a .flash{position:absolute;inset:0;background:var(--rd);opacity:0;mix-blend-mode:multiply;transition:opacity .2s}
+.a .pct{position:absolute;left:0;right:0;top:396px;text-align:center;font-size:92px}
+.a .pct small{font-size:44px}
+.a .lvl{position:absolute;left:0;right:0;top:500px;text-align:center}
+.a .lvl .stk{font-size:20px}
+.a .grille{position:absolute;right:26px;top:300px;font-family:Anton,sans-serif;font-size:40px;color:var(--rd);border:5px solid var(--rd);border-radius:14px;padding:0 12px;background:rgba(255,255,255,.92);opacity:0}
+.a .grille.on{animation:stamp .35s forwards}
+.a .bar{position:absolute;left:24px;right:24px;bottom:34px;height:16px;border-radius:9px;background:var(--c2);overflow:hidden}
+.a .bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--bl),var(--li),var(--pk),var(--rd))}
+
+/* ---- B : le test de force ---- */
+.b{background:radial-gradient(circle at 50% 30%,#2a1a33,var(--bg) 70%)}
+.b .pole{position:absolute;left:78px;top:112px;width:22px;height:420px;border-radius:11px;background:linear-gradient(#FF3B5C,#FF4FA3 30%,#B98CFF 62%,#7FD8FF)}
+.b .grad{position:absolute;left:158px;font-family:Anton,sans-serif;font-size:15px;letter-spacing:.4px;color:var(--mu);transition:color .2s,transform .2s;transform-origin:left center}
+.b .grad.on{color:#fff;transform:scale(1.25)}
+.b .bell{position:absolute;left:54px;top:62px;width:70px;height:48px}
+.b .bell.ring{animation:sh3 .12s 6}
+.b .head{position:absolute;left:41px;width:96px;height:96px;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 4px var(--pk);top:470px;z-index:2}
+.b .pad{position:absolute;left:48px;top:556px;width:82px;height:22px;border-radius:8px;background:#fff}
+.b .ham{position:absolute;left:150px;top:470px;width:100px;height:110px;transform-origin:50px 106px;transform:rotate(30deg);transition:transform .18s cubic-bezier(.6,0,1,1)}
+.b .ham.hit{transform:rotate(-62deg)}
+.b .ding{position:absolute;left:120px;right:0;top:40px;text-align:center;font-family:Anton,sans-serif;font-size:44px;color:#fff;text-shadow:0 0 18px var(--pk);opacity:0}
+.b .ding.on{animation:stamp .3s forwards}
+.b .boom{position:absolute;left:30px;top:120px;font-size:16px}
+
+/* ---- C : pluie de red flags ---- */
+.c .ph{position:absolute;left:50%;top:120px;width:230px;height:230px;margin-left:-115px;border-radius:50%;border:5px solid #fff;box-shadow:0 0 0 6px var(--pk);z-index:2}
+.c .pct{position:absolute;left:0;right:0;top:372px;text-align:center;font-size:74px;z-index:2}
+.c .cnt{position:absolute;left:0;right:0;top:452px;text-align:center;font-weight:800;font-size:16px;color:var(--mu);z-index:2}
+.c .flag{position:absolute;top:-40px;width:30px;height:34px;z-index:1}
+@keyframes fall{to{transform:translateY(var(--y)) rotate(var(--r))}}
+.c .recale{position:absolute;left:50%;top:230px;margin-left:-120px;width:240px;text-align:center;font-family:Anton,sans-serif;font-size:50px;color:var(--rd);border:6px solid var(--rd);border-radius:16px;background:rgba(255,255,255,.93);z-index:4;opacity:0}
+.c .recale.on{animation:stamp .35s forwards}
+.c .pile{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(transparent,rgba(255,59,92,.35));transition:height .3s}
+@media (prefers-reduced-motion:reduce){.s1,.s2,.s3{animation:none}}
+</style>
+</head>
+<body>
+<h1>Le verdict, version fun</h1>
+<p class="lead">3 idées. Plus il est charo, plus sa tête part en vrille. Glisse le curseur.</p>
+
+<div class="board">
+ <div class="col">
+  <div class="ttl"><span>A</span>Sa tête craque</div>
+  <div class="phone a" id="A">
+   <div class="top">CHARO<span>MÈTRE</span></div>
+   <div class="ph"><div class="face" style="width:100%;height:100%"></div><div class="flash"></div></div>
+   <div class="grille">GRILLÉ</div>
+   <div class="pct big">0<small>%</small></div>
+   <div class="lvl"><span class="stk">bg tranquille</span></div>
+   <div class="bar"><i></i></div>
+  </div>
+  <div class="ctl"><input type="range" min="0" max="100" value="0" aria-label="Niveau de charo"><b>0 %</b><button>Rejouer</button></div>
+ </div>
+
+ <div class="col">
+  <div class="ttl"><span>B</span>Le test de force</div>
+  <div class="phone b" id="B">
+   <div class="ding">DING&nbsp;!</div>
+   <svg class="bell" viewBox="0 0 70 48" aria-hidden="true"><path d="M10 44q0-38 25-38t25 38z" fill="#FF8CC6"/><rect x="4" y="40" width="62" height="7" rx="3" fill="#fff"/><circle cx="35" cy="6" r="5" fill="#fff"/></svg>
+   <div class="pole"></div>
+   <div class="grad" style="top:132px">LÉGENDAIRE</div>
+   <div class="grad" style="top:236px">CHARO</div>
+   <div class="grad" style="top:340px">LOURD</div>
+   <div class="grad" style="top:444px">BG TRANQUILLE</div>
+   <div class="pad"></div>
+   <div class="head face"></div>
+   <svg class="ham" viewBox="0 0 100 110" aria-hidden="true"><rect x="44" y="26" width="12" height="82" rx="6" fill="#E8C9A6"/><rect x="12" y="2" width="76" height="38" rx="12" fill="#FF4FA3"/><rect x="12" y="2" width="16" height="38" rx="7" fill="#fff"/><rect x="72" y="2" width="16" height="38" rx="7" fill="#fff"/></svg>
+  </div>
+  <div class="ctl"><input type="range" min="0" max="100" value="0" aria-label="Niveau de charo"><b>0 %</b><button>Rejouer</button></div>
+ </div>
+
+ <div class="col">
+  <div class="ttl"><span>C</span>Pluie de red flags</div>
+  <div class="phone c" id="C">
+   <div class="top">CHARO<span>MÈTRE</span></div>
+   <div class="ph face"></div>
+   <div class="recale">RECALÉ</div>
+   <div class="pct big">0 %</div>
+   <div class="cnt">0 red flag</div>
+   <div class="pile"></div>
+  </div>
+  <div class="ctl"><input type="range" min="0" max="100" value="0" aria-label="Niveau de charo"><b>0 %</b><button>Rejouer</button></div>
+ </div>
+</div>
+
+<script>
+const POS=['0 0','100% 0','0 100%','100% 100%'];
+const LAB=['bg tranquille','lourd','charo confirmé','légendaire'];
+const lv=p=>p<30?0:p<60?1:p<85?2:3;
+function face(el,p){el.style.backgroundPosition=POS[lv(p)];el.classList.remove('s1','s2','s3');if(lv(p))el.classList.add('s'+lv(p))}
+
+const R={
+ A(root,p){
+  face(root.querySelector('.face'),p);
+  root.querySelector('.pct').innerHTML=Math.round(p)+'<small>%</small>';
+  root.querySelector('.lvl .stk').textContent=LAB[lv(p)];
+  root.querySelector('.bar i').style.width=p+'%';
+  root.querySelector('.flash').style.opacity=p>=85?.35:0;
+  root.querySelector('.grille').classList.toggle('on',p>=85);
+ },
+ B(root,p){
+  const h=root.querySelector('.head');face(h,p);
+  h.style.top=(462-p*3.62)+'px';
+  root.querySelectorAll('.grad').forEach((g,i)=>g.classList.toggle('on',lv(p)===3-i));
+  const top=p>=95;root.querySelector('.ding').classList.toggle('on',top);root.querySelector('.bell').classList.toggle('ring',top);
+ },
+ C(root,p){
+  face(root.querySelector('.ph'),p);
+  root.querySelector('.pct').textContent=Math.round(p)+' %';
+  const n=Math.round(p/4);root.querySelector('.cnt').textContent=n+(n>1?' red flags':' red flag');
+  root.querySelector('.pile').style.height=(p*1.6)+'px';
+  root.querySelector('.recale').classList.toggle('on',p>=85);
+  const fl=root.querySelectorAll('.flag');
+  for(let i=fl.length;i<n;i++){const f=document.createElementNS('http://www.w3.org/2000/svg','svg');f.setAttribute('viewBox','0 0 30 34');f.classList.add('flag');
+   f.innerHTML='<rect x="3" y="2" width="4" height="32" rx="2" fill="#fff"/><path d="M7 3h20l-5 7 5 7H7z" fill="#FF3B5C"/>';
+   f.style.left=(8+Math.random()*274)+'px';f.style.setProperty('--y',(560+Math.random()*60)+'px');f.style.setProperty('--r',(Math.random()*80-40)+'deg');
+   f.style.animation=`fall ${.7+Math.random()*.5}s cubic-bezier(.4,0,1,1) forwards`;root.appendChild(f)}
+  for(let i=fl.length-1;i>=n;i--)fl[i].remove();
+ }
+};
+
+document.querySelectorAll('.col').forEach(col=>{
+ const root=col.querySelector('.phone'),id=root.id,rg=col.querySelector('input'),out=col.querySelector('.ctl b'),btn=col.querySelector('button');
+ let raf,loop;
+ const set=p=>{rg.value=p;out.textContent=Math.round(p)+' %';R[id](root,p)};
+ function play(target=92){
+  cancelAnimationFrame(raf);clearTimeout(loop);set(0);
+  const go=()=>{const t0=performance.now(),d=2600;
+   const step=t=>{const k=Math.min(1,(t-t0)/d);
+    // la montée hésite puis s'envole
+    const e=k<.45?k*.6:.27+(k-.45)/.55*.73;set(target*Math.min(1,e));
+    if(k<1)raf=requestAnimationFrame(step);else loop=setTimeout(()=>play(target),2600)};
+   raf=requestAnimationFrame(step)};
+  if(id==='B'){const hm=root.querySelector('.ham');hm.classList.add('hit');setTimeout(()=>{hm.classList.remove('hit');go()},220)}else go();
+ }
+ rg.addEventListener('input',()=>{cancelAnimationFrame(raf);clearTimeout(loop);set(+rg.value)});
+ btn.addEventListener('click',()=>play(id==='B'?100:92));
+ play(id==='B'?100:92);
+});
+</script>
+</body>
+</html>
