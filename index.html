@@ -145,6 +145,27 @@ body{font-family:Manrope,system-ui,sans-serif;color:var(--tx);background:var(--p
 .steps{flex-wrap:wrap}
 .hface{display:block;width:180px;height:180px;border-radius:50%;margin:16px auto 6px;border:5px solid #fff;box-shadow:0 0 0 6px var(--pk)}
 .hcap{text-align:center;margin:12px 0 22px}.hcap .stk{font-size:14px}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 4px}
+.plan button{border:2px solid var(--c2);background:var(--c1);color:var(--tx);border-radius:18px;padding:12px 6px 10px;cursor:pointer;font:700 13px Manrope,sans-serif;position:relative}
+.plan button b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:30px;line-height:1.1}
+.plan button.on{border-color:var(--pk);background:#2A1424}
+.plan .eco{position:absolute;top:-12px;right:6px;font-size:11px;padding:1px 7px;border-width:2px;box-shadow:none;color:var(--pk);border-color:var(--pk)}
+.shop h3{font-family:Anton,sans-serif;font-weight:400;font-size:22px;text-transform:uppercase;margin:24px 0 10px;letter-spacing:.3px}
+.item{display:flex;align-items:center;gap:12px;background:var(--c1);border-radius:16px;padding:12px;margin-bottom:8px}
+.item i{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}
+.item .t{flex:1;font-size:14px;font-weight:700;line-height:1.3}.item .t small{display:block;color:var(--mu);font-weight:600;font-size:12px;margin-top:2px}
+.item button,.buy{border:0;border-radius:12px;background:var(--pk);color:#140E16;font:800 13px Manrope,sans-serif;min-height:42px;padding:0 12px;cursor:pointer;white-space:nowrap}
+.item button.got{background:var(--c2);color:var(--tx)}
+.vbub{display:flex;align-items:center;gap:10px;background:var(--li);color:#140E16;border-radius:18px 18px 18px 6px;padding:8px 12px 8px 8px;margin-top:4px}
+.vbub button{width:36px;height:36px;border-radius:50%;border:0;background:#140E16;display:grid;place-items:center;cursor:pointer}
+.wave{flex:1;display:flex;align-items:center;gap:3px;height:28px}
+.wave i{flex:1;background:#140E16;border-radius:2px;opacity:.75}
+.vbub.play .wave i{animation:wv .5s ease-in-out infinite alternate}
+@keyframes wv{to{transform:scaleY(.35)}}
+.vbub small{font-size:11px;font-weight:800;white-space:nowrap}
+.upsell{display:flex;align-items:center;gap:12px;background:var(--c1);border:2px solid var(--li);border-radius:18px;padding:12px 14px;margin-top:14px}
+.upsell .t{flex:1;font-size:14px;font-weight:700;line-height:1.3}.upsell .t small{display:block;color:var(--mu);font-weight:600;font-size:12px;margin-top:2px}
+.boost{display:inline-block;font-size:11px;font-weight:800;background:var(--pk);color:#140E16;border-radius:8px;padding:2px 8px;margin-left:6px}
 .toast{position:absolute;left:18px;right:18px;bottom:92px;background:var(--tx);color:#140E16;border-radius:16px;padding:14px 16px;font-weight:700;font-size:14px;display:flex;gap:10px;align-items:center;z-index:6}
 </style>
 </head>
@@ -211,6 +232,10 @@ const I={
  cup:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#140E16" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 21h8"/></svg>',
  set:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h10M18 8h2M4 16h2M10 16h10"/><circle cx="16" cy="8" r="2"/><circle cx="8" cy="16" r="2"/></svg>',
  back:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+ mic:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#140E16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+ crown:'<svg width="20" height="20" viewBox="0 0 24 24" fill="#140E16"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>',
+ up:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#140E16" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
+ play:'<svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M7 4l13 8-13 8z"/></svg>',
  lock:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
  redo:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>',
  send:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#140E16" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
@@ -223,7 +248,7 @@ const I={
  t4:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 21h8"/></svg>'
 };
 const LV=['Léger','Confirmé','Légendaire'];
-const S={used:0,premium:false,screen:'accueil',rep:0,toast:'',ov:'',p:0,filter:'t',rappel:false,
+const S={used:0,premium:false,plan:'m',bought:{},playing:false,screen:'accueil',rep:0,toast:'',ov:'',p:0,filter:'t',rappel:false,
  posts:[
   {who:'Anonyme · Toulouse · il y a 2 h',msg:['Salut princesse','Moi c’est le genre de mec qui a une Golf 8 et un cœur en or','Tu m’appelles\u00a0?'],v:[312,1204,876],mine:-1},
   {who:'Anonyme · Marseille · il y a 5 h',msg:['J’ai vu ta story au resto','La prochaine fois c’est moi qui invite… chez moi, je fais très bien les pâtes'],v:[540,980,402],mine:-1},
@@ -270,15 +295,18 @@ resultat:()=>`
  <div class="flags"><span class="stk">T3 au 2ᵉ message</span><span class="stk">jacuzzi en argument</span><span class="stk">zéro bonjour</span><span class="stk">direct chez lui</span></div>
  <div class="rep"><span class="stk tag">la réplique de Fatima</span>
   <q>${REPS[S.rep]}</q>
-  <button class="lk" onclick="S.rep=(S.rep+1)%REPS.length;render()">${I.redo} Une autre réplique</button></div>
- <div class="row" style="margin-top:6px"><button class="btn pk" onclick="S.ov='story';render()">Partager en story</button><button class="btn dk" style="width:46%" onclick="publier()">Publier</button></div>`,
+  <button class="lk" onclick="S.rep=(S.rep+1)%REPS.length;render()">${I.redo} Une autre réplique</button>
+  ${S.bought.vocal?`<div class="vbub ${S.playing?'play':''}"><button aria-label="Écouter" onclick="ecouter()">${I.play}</button><span class="wave">${[8,16,24,12,20,28,14,22,10,18,26,12,8,16,20,10].map(h=>`<i style="height:${h}px"></i>`).join('')}</span><small>voix IA de Fatima</small></div>`
+   :`<button class="buy" style="width:100%;background:var(--li);display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px" onclick="buy('vocal')">${I.mic} En vocal avec la voix de Fatima · 1,99 €</button>`}</div>
+ <div class="row" style="margin-top:6px"><button class="btn pk" onclick="S.ov='story';render()">Partager en story</button><button class="btn dk" style="width:46%" onclick="publier()">Publier</button></div>
+ <div class="upsell"><div class="t">La vraie Fatima te répond<small>Un vocal enregistré par elle · ${S.bought.vraie?'demande envoyée':'7 places sur 10 cette semaine'}</small></div><button class="buy" style="${S.bought.vraie?'background:var(--c2);color:var(--tx)':''}" onclick="buy('vraie')">${S.bought.vraie?'Envoyé':'4,99 €'}</button></div>`,
 commu:()=>`
  <h1 class="big" style="font-size:44px">La commu<br>vote.</h1>
  <p class="sub">Il est à quel niveau&nbsp;? À vous de juger.</p>
  <div class="seg"><button class="${S.filter==='t'?'on':''}" onclick="S.filter='t';render()">Tendance</button><button class="${S.filter==='r'?'on':''}" onclick="S.filter='r';render()">Récents</button></div>
- ${S.posts.map((p,i)=>{const t=p.v.reduce((a,b)=>a+b,0);return `<div class="card"><div class="who">${p.who}</div>${dm(p.msg)}
+ ${S.posts.map((p,i)=>{const t=p.v.reduce((a,b)=>a+b,0);return `<div class="card"><div class="who">${p.who}${p.boost?'<span class="boost">en tête · 24 h</span>':''}</div>${dm(p.msg)}
   <div class="votes">${p.v.map((n,k)=>`<button class="vote v${k} ${p.mine===k?'sel':''}" onclick="vote(${i},${k})"><em>${fr(n)}</em>${LV[k]}</button>`).join('')}</div>
-  <div class="meta"><span>${fr(t)} ${t>1?'votes':'vote'}</span><button class="lk" onclick="go('clash')">Clache-le</button></div></div>`}).join('')}`,
+  <div class="meta"><span>${fr(t)} ${t>1?'votes':'vote'}</span>${p.own&&!p.boost?`<button class="buy" style="min-height:38px;display:inline-flex;align-items:center;gap:6px" onclick="buy('tete')">${I.up} Passer en tête · 0,99 €</button>`:`<button class="lk" onclick="go('clash')">Clache-le</button>`}</div></div>`}).join('')}`,
 clash:()=>{const r=[...S.replies].sort((a,b)=>b.l-a.l);return `
  <div style="display:flex;justify-content:center;gap:4px;margin-top:4px">${meuf(118,'glasses')}${meuf(118,'wink')}</div>
  <h1 class="big" style="font-size:44px;margin-top:6px">Clache-le mieux<br>que moi.</h1>
@@ -300,18 +328,20 @@ const TABS=[['accueil','Charomètre','t1'],['commu','Commu','t2'],['clash','Clas
 function overlay(){
  if(S.ov==='abo')return `<div class="abo">
   <button class="ib x" aria-label="Fermer" onclick="S.ov='';render()">${I.x}</button>
-  ${meuf(120,'glasses')}
-  <h2>Tes 2 analyses<br>sont passées.</h2>
-  <p class="sub" style="text-align:center;margin:0">Les charos, eux, continuent d’écrire.</p>
-  <div class="price"><b>5&nbsp;€</b><span>/ mois</span></div>
-  <ul>
-   <li><i>${CK}</i>Analyses illimitées</li>
-   <li><i>${CK}</i>Les répliques de Fatima, niveau légende</li>
-   <li><i>${CK}</i>Cartes story sans limite</li>
-  </ul>
-  <button class="btn pk" onclick="abonner()">Je passe en illimité</button>
+  ${meuf(104,'glasses')}
+  <h2>${S.used>=2&&!S.premium?'Tes 2 analyses<br>sont passées.':'Passe en<br>illimité.'}</h2>
+  <p class="sub" style="text-align:center;margin:0">Analyses illimitées, répliques niveau légende, cartes story sans limite.</p>
+  <div class="plan">
+   <button class="${S.plan==='m'?'on':''}" onclick="S.plan='m';render()"><b>5&nbsp;€</b>par mois</button>
+   <button class="${S.plan==='a'?'on':''}" onclick="S.plan='a';render()"><span class="stk eco">−35&nbsp;%</span><b>39&nbsp;€</b>par an</button>
+  </div>
+  ${S.premium?'<button class="btn dk" disabled>Déjà abonnée</button>':`<button class="btn pk" onclick="abonner()">${S.plan==='a'?'Je prends l’année · 39 €':'Je passe en illimité · 5 €'}</button>`}
+  <div class="fine">Sans engagement, résiliable à tout moment.</div>
+  <div class="shop"><h3>À l’unité</h3>
+   ${SHOP.map(x=>`<div class="item"><i style="background:${x.c}">${I[x.i]}</i><div class="t">${x.n}<small>${x.d}</small></div><button class="${S.bought[x.k]?'got':''}" onclick="buy('${x.k}')">${S.bought[x.k]?'Acheté':x.p}</button></div>`).join('')}
+  </div>
   <button class="lk" style="align-self:center;margin-top:6px" onclick="S.ov='';render()">Plus tard</button>
-  <div class="fine">Sans engagement, résiliable à tout moment.<br>La commu, les votes et le clash restent gratuits.</div>
+  <div class="fine">La commu, les votes et le clash restent gratuits.</div>
  </div>`;
  if(S.ov==='analyse')return `<div class="ov">${meuf(150,'side')}${gauge(S.p,'ANALYSE EN COURS…')}<p class="sub" style="text-align:center">Je lis son message. Courage.</p></div>`;
  if(S.ov==='story')return `<div class="ov" style="gap:18px"><div class="story">
@@ -327,13 +357,13 @@ const EX={
  accueil:['1','Charomètre','Ton abonnée reçoit un message lourd sur Insta. Elle envoie la capture dans l’appli.',
   ['Le nom et la photo du mec sont cachés tout de suite','Il reçoit une note de charo en %','Ce qui cloche s’affiche en étiquettes','Une réplique dans ton style lui est proposée','Elle partage en story ou dans la commu'],'Appuie sur « Capture » pour essayer'],
  resultat:['1','Le verdict','Plus il est charo, plus sa tête part en vrille et plus les red flags tombent.',
-  ['La note en %, de « bg tranquille » à « légendaire »','Les raisons, en étiquettes','Ta réplique, et une autre si elle veut','Une carte prête pour sa story, avec ton @'],'Essaie « Partager en story »'],
+  ['La note en %, de « bg tranquille » à « légendaire »','Les raisons, en étiquettes','Ta réplique, et une autre si elle veut','Ta réplique en vocal, avec ta voix clonée : 1,99 €','La vraie Fatima répond, 10 places par semaine : 4,99 €','Une carte prête pour sa story, avec ton @'],'Essaie « Partager en story »'],
  commu:['2','La commu','Les messages publiés par les filles, toujours sans les noms.',
-  ['Tout le monde vote : Léger, Confirmé ou Légendaire','Les plus drôles remontent en tendance','C’est ce qui les fait revenir chaque jour'],'Vote sur un message'],
+  ['Tout le monde vote : Léger, Confirmé ou Légendaire','Les plus drôles remontent en tendance','Passer son message en tête pendant 24 h : 0,99 €','C’est ce qui les fait revenir chaque jour'],'Vote sur un message'],
  clash:['3','Le clash','Chaque jour, tu choisis un message et tu lances le défi « Clache-le mieux que moi ».',
   ['Elles écrivent leur meilleure réplique','Les autres mettent des cœurs','La plus aimée passe en tête'],'Écris ta réplique et envoie-la'],
- abo:['5','L’abonnement','Les 2 premières analyses sont gratuites. Ensuite, c’est 5 € par mois.',
-  ['Analyses illimitées','Tes répliques, niveau légende','Cartes story sans limite','La commu, les votes et le clash restent gratuits : c’est ce qui fait revenir les filles'],'Essaie « Je passe en illimité »'],
+ abo:['5','Ce qui se paie','2 analyses gratuites, puis l’abonnement. En plus, des petits achats à l’unité.',
+  ['Abonnement : 5 € par mois, ou 39 € par an','Ta réplique en vocal avec ta voix clonée : 1,99 €','La vraie Fatima répond, 10 places par semaine : 4,99 €','Passer en tête de la commu pendant 24 h : 0,99 €','La commu, les votes et le clash restent gratuits'],'Essaie un achat : rien n’est payé, c’est une démo'],
  top:['4','Le top','Le rendez-vous de la semaine, avec toi au centre.',
   ['Le charo de la semaine : le plus voté « Légendaire »','Ton live du dimanche : tu lis les gagnants','Le classement des meilleures clasheuses'],'Active le rappel du live']
 };
@@ -341,6 +371,15 @@ function explain(){const e=EX[S.ov==='abo'?'abo':S.screen];const cur=S.ov==='abo
  return `<div class="steps">${TABS.map((t,i)=>`<button class="${cur===t[0]?'on':''}" onclick="go('${t[0]}')">${i+1}. ${t[1]}</button>`).join('')}<button class="${cur==='abo'?'on':''}" onclick="S.ov='abo';render()">5. Abonnement</button></div>
  <div class="n">${e[0]} / 5</div><h2>${e[1]}</h2><p>${e[2]}</p><ul>${e[3].map(x=>`<li>${x}</li>`).join('')}</ul><span class="try">${e[4]}</span>`}
 const CK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#140E16" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+const SHOP=[
+ {k:'vocal',i:'mic',c:'var(--li)',n:'Ta réplique en vocal',d:'Avec la voix IA de Fatima',p:'1,99 €'},
+ {k:'vraie',i:'crown',c:'var(--pk)',n:'La vraie Fatima te répond',d:'Un vocal enregistré par elle · 10 par semaine',p:'4,99 €'},
+ {k:'tete',i:'up',c:'var(--bl)',n:'Passer en tête de la commu',d:'Ton message en premier pendant 24 h',p:'0,99 €'}];
+const BUYMSG={vocal:'Vocal débloqué : écoute-le sous la réplique',vraie:'Demande envoyée à Fatima',tete:'Ton message est en tête pendant 24 h'};
+function buy(k){S.bought[k]=true;
+ if(k==='tete'){const p=S.posts.find(x=>x.own);if(p){p.boost=true;S.posts=[p,...S.posts.filter(x=>x!==p)]}}
+ toast(BUYMSG[k]+' (démo, aucun paiement)')}
+function ecouter(){S.playing=true;render();clearTimeout(window._pl);window._pl=setTimeout(()=>{S.playing=false;render()},3000)}
 function abonner(){S.premium=true;S.ov='';S.screen='accueil';toast('Bienvenue en illimité (démo, aucun paiement)')}
 function render(){
  $('scr').innerHTML=V[S.screen]();
@@ -354,7 +393,7 @@ function render(){
 function setNeedle(p){S.p=p;document.querySelectorAll('.needle').forEach(n=>n.style.transform=`rotate(${p*1.8}deg)`)}
 function toast(t){S.toast=t;render();clearTimeout(window._t);window._t=setTimeout(()=>{S.toast='';render()},2400)}
 function analyse(){if(!S.premium&&S.used>=2){S.ov='abo';render();return}if(!S.premium)S.used++;S.ov='analyse';S.p=0;render();setTimeout(()=>setNeedle(55),80);setTimeout(()=>setNeedle(35),900);setTimeout(()=>setNeedle(80),1500);setTimeout(()=>{S.ov='';S.screen='resultat';S.vp=0;render();$('scr').scrollTop=0;playVerdict(92)},2300)}
-function publier(){if(!S.published){S.posts.unshift({who:'Toi · à l’instant',msg:['Wsh la belle','J’ai un T3 avec jacuzzi à Blagnac','Tu montes ce soir ou quoi'],v:[0,0,1],mine:2});S.published=true}go('commu');toast('Publié anonymement dans la commu')}
+function publier(){if(!S.published){S.posts.unshift({who:'Toi · à l’instant',msg:['Wsh la belle','J’ai un T3 avec jacuzzi à Blagnac','Tu montes ce soir ou quoi'],v:[0,0,1],mine:2,own:true});S.published=true}go('commu');toast('Publié anonymement dans la commu')}
 function vote(i,k){const p=S.posts[i];if(p.mine===k){p.v[k]--;p.mine=-1}else{if(p.mine>=0)p.v[p.mine]--;p.v[k]++;p.mine=k}render()}
 function like(a){const x=S.replies.find(r=>r.a===a);x.on=!x.on;x.l+=x.on?1:-1;render()}
 function envoyer(){const v=$('draft').value.trim();if(!v)return;S.replies.push({a:'Toi',t:v,l:0,on:false});render();toast('Réplique envoyée, la commu vote')}
