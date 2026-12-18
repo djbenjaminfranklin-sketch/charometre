@@ -24,7 +24,9 @@ body{font-family:Manrope,system-ui,sans-serif;color:var(--tx);background:var(--p
 .big{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;line-height:.98;margin:0;letter-spacing:.3px}
 .sub{color:var(--mu);font-size:15px;margin:8px 0 0;line-height:1.45}
 .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.brand{font-family:Anton,sans-serif;font-size:21px;letter-spacing:.5px}
+.brand{font-family:Anton,sans-serif;font-size:30px;letter-spacing:.5px;line-height:1}
+.brand small{display:block;font-family:Manrope,sans-serif;font-weight:800;font-size:13px;letter-spacing:.2px;color:var(--mu);margin-top:3px}
+.brand small b{color:var(--tx)}
 .brand span{color:var(--pk)}
 .ib{width:44px;height:44px;border-radius:14px;border:0;background:var(--c1);display:grid;place-items:center;cursor:pointer;color:var(--tx)}
 .center{text-align:center}
@@ -216,7 +218,7 @@ function dm(msg){return `<div class="dmh"><div class="av"></div><div><span class
 
 const V={
 accueil:()=>`
- <div class="hd"><span class="brand">CHARO<span>MÈTRE</span></span><button class="ib" aria-label="Réglages">${I.set}</button></div>
+ <div class="hd"><span class="brand">CHARO<span>MÈTRE</span><small>by <b>Fatima Nine</b></small></span><button class="ib" aria-label="Réglages">${I.set}</button></div>
  <h1 class="big center" style="font-size:54px">Il t’a écrit<br>quoi&nbsp;?</h1>
  <p class="sub center" style="color:var(--tx)">Envoie la capture, je te dis s’il est charo.</p>
  <div style="margin-top:14px">${gauge(0,'CHARO À 0 % : ENVOIE-MOI ÇA')}</div>
